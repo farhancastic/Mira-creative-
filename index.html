@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MIRA Creative — Video Editing & Website Design Clients</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #070A11;
+      --bg-card: #101522;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-emerald: #19E69B;
+      --accent-gold: #F2B94B;
+      --accent-blue: #38BDF8;
+      --accent-coral: #F43F5E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #F8FAFC;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(25, 230, 155, 0.08), transparent 40%),
+        radial-gradient(circle at 86% 10%, rgba(242, 185, 75, 0.06), transparent 36%);
+    }
+
+    .obsidian-card {
+      background: linear-gradient(180deg, #121827 0%, #0D121E 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    .pill-btn {
+      background: #141B2B;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-emerald-active {
+      background: rgba(25, 230, 155, 0.15);
+      border: 1px solid rgba(25, 230, 155, 0.65);
+      color: #19E69B;
+      box-shadow: 0 0 14px rgba(25, 230, 155, 0.18);
+    }
+
+    .pill-gold-outline {
+      background: rgba(242, 185, 75, 0.08);
+      border: 1px solid rgba(242, 185, 75, 0.55);
+      color: #F2B94B;
+    }
+
+    .pill-gold-dashed {
+      background: rgba(242, 185, 75, 0.06);
+      border: 1px dashed rgba(242, 185, 75, 0.55);
+      color: #F2B94B;
+    }
+
+    .bot-orb {
+      background: radial-gradient(circle at 35% 30%, #24F0A8 0%, #10B981 60%, #065F46 100%);
+      border: 2.5px solid #F2B94B;
+      box-shadow:
+        0 0 22px rgba(25, 230, 155, 0.45),
+        0 0 8px rgba(242, 185, 75, 0.55),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .bot-orb:active {
+      transform: scale(0.93);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(25, 230, 155, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(25, 230, 155, 0); }
+    }
+
+    .new-lead-flash {
+      animation: pulseGlow 1.2s ease-out 2;
+      border-color: rgba(25, 230, 155, 0.72) !important;
+    }
+
+    .stage-slot {
+      background: linear-gradient(180deg, #131A2A 0%, #0E1320 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      transition: all 0.18s ease;
+    }
+    .stage-slot.active-emerald {
+      border-color: rgba(25, 230, 155, 0.65);
+      background: linear-gradient(180deg, rgba(25, 230, 155, 0.13) 0%, #0E1320 100%);
+    }
+    .stage-slot.active-gold {
+      border-color: rgba(242, 185, 75, 0.65);
+      background: linear-gradient(180deg, rgba(242, 185, 75, 0.13) 0%, #0E1320 100%);
+    }
+    .stage-slot.active-blue {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.13) 0%, #0E1320 100%);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin-anim {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+  <meta name="theme-color" content="#070A11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+</head>
+<body class="min-h-screen flex justify-center">
+  <!-- Mobile-First Compact App Shell -->
+  <div class="w-full max-w-[440px] min-h-screen flex flex-col relative pb-24 px-3.5 pt-3">
+
+    <!-- TOP HEADER BAR -->
+    <header class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#131928] border border-white/10">
+        <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-[#19E69B] via-[#38BDF8] to-[#F2B94B] flex items-center justify-center">
+          <i data-lucide="globe" class="w-3 h-3 text-[#070A11] stroke-[2.5]"></i>
+        </span>
+        <span class="text-[15px] font-bold tracking-tight">
+          <span class="text-white">MIRA</span><span class="text-[#19E69B] ml-1">Creative</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btnSoundToggle" type="button" aria-label="Toggle alert sound"
+          class="w-9 h-9 rounded-full bg-[#131928] border border-white/10 flex items-center justify-center text-[#F2B94B] hover:border-[#F2B94B]/50 transition">
+          <i id="iconSound" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <a id="btnOpenDriveSheet" href="https://docs.google.com/spreadsheets/d/1fCDRu3gR8Oph9sABItE3RRVeyJKnCQDZZ2pW1v87xLY/edit" target="_blank" rel="noopener noreferrer"
+          class="pill-btn px-2.5 py-1.5 text-xs font-semibold text-[#19E69B] border-[#19E69B]/45 flex items-center gap-1 hover:bg-[#19E69B]/15 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#19E69B]"></i>
+          <span>Drive</span>
+        </a>
+
+        <button id="btnOpenSheets" type="button"
+          class="pill-gold-outline rounded-full px-2.5 py-1.5 text-xs font-semibold hover:bg-[#F2B94B]/15 transition">
+          List
+        </button>
+      </div>
+    </header>
+
+    <!-- MODULE PILL TABS -->
+    <nav class="obsidian-card p-1.5 mb-3.5 grid grid-cols-4 gap-1.5">
+      <button data-tab="leads" class="tab-btn pill-emerald-active rounded-full py-1.5 text-[11px] font-semibold text-center">
+        Clients
+      </button>
+      <button data-tab="bot" class="tab-btn pill-btn text-slate-300 py-1.5 text-[11px] font-semibold text-center">
+        Bot Hub
+      </button>
+      <button data-tab="chats" class="tab-btn pill-btn text-slate-300 py-1.5 text-[11px] font-semibold text-center">
+        Chats
+      </button>
+      <button id="btnOpenAddModal" type="button"
+        class="pill-gold-dashed rounded-full py-1.5 text-[11px] font-semibold text-center">
+        + Add
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 space-y-3.5">
+
+      <!-- ==================== TAB 1: FREELANCE / AGENCY CLIENTS ONLY ==================== -->
+      <section id="view-leads" class="space-y-3.5">
+
+        <!-- LIVE CLIENT FINDER BOT CARD -->
+        <div class="obsidian-card p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-[#19E69B]/15 border border-[#19E69B]/50 flex items-center justify-center text-[#19E69B] flex-shrink-0">
+                <i id="botRadarIcon" data-lucide="radar" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-white truncate">Project Client Finder Bot</span>
+                  <span id="botStatusDot" class="w-2 h-2 rounded-full bg-[#19E69B] animate-pulse flex-shrink-0"></span>
+                </div>
+                <p id="botStatusSub" class="text-[11px] text-slate-400 truncate">ONLY Hiring Clients • Job-Seekers Auto-Blocked</p>
+              </div>
+            </div>
+
+            <button id="btnToggleBot" type="button"
+              class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#19E69B]/15 border border-[#19E69B]/60 text-[#19E69B] transition flex-shrink-0">
+              ON
+            </button>
+          </div>
+
+          <!-- 3 Compact Summary Counters -->
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <div class="p-2.5 rounded-xl bg-[#090D16] border border-white/5">
+              <div class="text-[10px] text-slate-400">Video Edit</div>
+              <div id="statVideoLeads" class="text-base font-extrabold text-[#19E69B] mt-0.5">0</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#090D16] border border-white/5">
+              <div class="text-[10px] text-slate-400">Web Design</div>
+              <div id="statWebLeads" class="text-base font-extrabold text-[#F2B94B] mt-0.5">0</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#090D16] border border-white/5">
+              <div class="text-[10px] text-slate-400">Connected</div>
+              <div id="statConnected" class="text-base font-extrabold text-[#38BDF8] mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- Live Feed Status Notice -->
+          <div id="liveNoticeBox" class="hidden mb-3 p-2.5 rounded-xl bg-[#F2B94B]/10 border border-[#F2B94B]/35 text-[11px] text-[#F2B94B] leading-snug"></div>
+
+          <!-- Primary Built-In Bot Controls -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnFetchLiveLeads" type="button"
+              class="py-2.5 px-3 rounded-xl bg-[#19E69B] text-[#070A11] font-bold text-xs flex items-center justify-center gap-1.5 hover:brightness-110 active:scale-95 transition">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              <span id="fetchBtnText">Find Live Clients</span>
+            </button>
+            <button id="btnToggleAutoHunt" type="button"
+              class="py-2.5 px-3 rounded-xl bg-[#151C2E] border border-[#F2B94B]/45 text-[#F2B94B] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#F2B94B]/10 active:scale-95 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="autoHuntLabel">Auto-Scan: OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE FILTER SLOTS -->
+        <div>
+          <div class="flex items-center justify-between mb-2 px-0.5">
+            <h2 class="text-[13px] font-bold text-slate-100">Client Pipeline</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#19E69B]/12 border border-[#19E69B]/40 text-[#19E69B]">
+              Project Clients Only
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button data-stage="Ready to Pitch" class="stage-slot p-2.5 text-left">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#19E69B]">Ready</span>
+                <span id="countReady" class="text-xs font-extrabold text-white bg-[#19E69B]/15 px-1.5 py-0.5 rounded-md">0</span>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">Pitch prepared</div>
+            </button>
+
+            <button data-stage="Pitched" class="stage-slot p-2.5 text-left">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#F2B94B]">Pitched</span>
+                <span id="countPitched" class="text-xs font-extrabold text-white bg-[#F2B94B]/15 px-1.5 py-0.5 rounded-md">0</span>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">Follow-up active</div>
+            </button>
+
+            <button data-stage="Connected" class="stage-slot p-2.5 text-left">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#38BDF8]">Connected</span>
+                <span id="countConnected" class="text-xs font-extrabold text-white bg-[#38BDF8]/15 px-1.5 py-0.5 rounded-md">0</span>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1">Client won</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- STRICT 2-SERVICE FILTER PILLS -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <button data-filter="All" class="region-pill px-3 py-1 rounded-full text-[11px] font-semibold border border-[#19E69B]/60 bg-[#19E69B]/15 text-[#19E69B] whitespace-nowrap">
+            All (Edit + Web)
+          </button>
+          <button data-filter="Video Editing" class="region-pill px-3 py-1 rounded-full text-[11px] font-semibold border border-white/10 bg-[#141B2B] text-slate-300 whitespace-nowrap">
+            Video Editing
+          </button>
+          <button data-filter="Website Design" class="region-pill px-3 py-1 rounded-full text-[11px] font-semibold border border-white/10 bg-[#141B2B] text-slate-300 whitespace-nowrap">
+            Website Design
+          </button>
+        </div>
+
+        <!-- LIVE CLIENTS LIST -->
+        <div class="obsidian-card p-3.5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#19E69B]"></span>
+                <span>Editing &amp; Web Design Clients</span>
+              </h3>
+              <p id="leadsFilterLabel" class="text-[10px] text-slate-400 mt-0.5">Direct Reddit project clients (no job boards)</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnClearFilters" type="button" class="hidden text-[10px] font-semibold text-[#F2B94B] px-2 py-1 rounded-lg bg-[#F2B94B]/10 border border-[#F2B94B]/30">
+                Reset
+              </button>
+              <span id="leadsCountBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#19E69B]/15 text-[#19E69B] border border-[#19E69B]/40">
+                0
+              </span>
+            </div>
+          </div>
+
+          <div id="followUpDueBanner" class="hidden mb-2.5 p-2.5 rounded-xl bg-[#F2B94B]/12 border border-[#F2B94B]/50 flex items-center justify-between gap-2">
+          <div class="text-[11px] font-bold text-[#F2B94B]" id="followUpDueText">2-Day Follow-Up Ready!</div>
+          <span class="px-2 py-0.5 rounded-full bg-[#F2B94B] text-[#070A11] text-[9px] font-extrabold">DUE NOW</span>
+        </div>
+        <div id="leadsList" class="space-y-2.5"></div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: BOT HUB ==================== -->
+      <section id="view-bot" class="hidden space-y-3.5">
+        <div class="obsidian-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">Direct Client Sources</h2>
+              <p class="text-[11px] text-slate-400">Only freelance/project clients • Zero job boards</p>
+            </div>
+            <button id="btnRunBotHub" type="button"
+              class="px-3 py-1.5 rounded-xl bg-[#19E69B] text-[#070A11] text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Scan Now</span>
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="p-3 rounded-xl bg-[#090D16] border border-white/8 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-white">r/HireAnEditor &amp; r/VideoEditingRequests</div>
+                <div class="text-[10px] text-slate-400">Creators &amp; brands paying for Reels, Shorts &amp; YouTube edits</div>
+              </div>
+              <button id="toggleSrcVideo" type="button" class="px-3 py-1 rounded-full text-[10px] font-bold bg-[#19E69B]/15 border border-[#19E69B]/55 text-[#19E69B]">
+                ACTIVE
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#090D16] border border-white/8 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-white">r/DesignJobs (Website Design)</div>
+                <div class="text-[10px] text-slate-400">Clients hiring for Shopify, WordPress &amp; Landing Pages</div>
+              </div>
+              <button id="toggleSrcDesign" type="button" class="px-3 py-1 rounded-full text-[10px] font-bold bg-[#19E69B]/15 border border-[#19E69B]/55 text-[#19E69B]">
+                ACTIVE
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#090D16] border border-white/8 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-white">r/forhire &amp; r/freelance_forhire</div>
+                <div class="text-[10px] text-slate-400">Strict [Hiring] filter for Editing &amp; Website projects</div>
+              </div>
+              <button id="toggleSrcForHire" type="button" class="px-3 py-1 rounded-full text-[10px] font-bold bg-[#19E69B]/15 border border-[#19E69B]/55 text-[#19E69B]">
+                ACTIVE
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#090D16] border border-[#F2B94B]/25 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-[#F2B94B]">1st-Client Test Video Offer</div>
+                <div class="text-[10px] text-slate-400">OFF = 1 watermarked sample • ON = 1 free watermarked test edit</div>
+              </div>
+              <button id="toggleFirstClientMode" type="button" class="px-3 py-1 rounded-full text-[10px] font-bold bg-white/5 border border-white/15 text-slate-400">
+                OFF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE BOT ACTIVITY LOG -->
+        <div class="obsidian-card p-3.5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
+              <i data-lucide="activity" class="w-3.5 h-3.5 text-[#19E69B]"></i>
+              <span>Live Bot Activity</span>
+            </h3>
+            <button id="btnClearLogs" type="button" class="text-[10px] text-slate-400 hover:text-white">Clear</button>
+          </div>
+          <div id="botLogList" class="space-y-2 max-h-64 overflow-y-auto no-scrollbar"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: CLIENT CHATS ==================== -->
+      <section id="view-chats" class="hidden space-y-3">
+        <div class="obsidian-card p-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">Client Chats &amp; Pitches</h2>
+              <p class="text-[11px] text-slate-400">Direct project clients for Video Edit &amp; Web Design</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#19E69B]/15 text-[#19E69B] border border-[#19E69B]/40">
+              MIRA Creative
+            </span>
+          </div>
+        </div>
+
+        <div id="chatsList" class="space-y-2.5"></div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM FLOATING NAVIGATION BAR -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] px-3 pb-3 pt-1 z-30 pointer-events-none">
+      <div class="bg-[#0E1320]/95 backdrop-blur-md border border-white/10 rounded-2xl px-7 py-2.5 flex items-center justify-between shadow-2xl pointer-events-auto relative">
+        <button id="navLeads" type="button" class="flex flex-col items-center gap-0.5 text-[#19E69B] transition">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span class="text-[10px] font-semibold">Clients</span>
+        </button>
+
+        <!-- Center Glowing BOT Orb -->
+        <button id="btnCenterBot" type="button" aria-label="Scan Editing and Web Design Clients"
+          class="bot-orb w-14 h-14 rounded-full flex flex-col items-center justify-center -mt-7 text-[#070A11] font-extrabold text-[11px] tracking-wide">
+          <span>BOT</span>
+        </button>
+
+        <button id="navChats" type="button" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-[#F2B94B] transition">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+          <span class="text-[10px] font-semibold">Chats</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== MODAL: CLIENT CHAT & 1-TAP OUTREACH ==================== -->
+  <div id="modalChat" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="obsidian-card w-full max-w-[420px] p-4 border border-[#19E69B]/30 flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between pb-2.5 border-b border-white/10">
+        <div class="min-w-0 flex-1 pr-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="chatModalTitle" class="text-sm font-bold text-white truncate">Client Name</h3>
+            <span id="chatModalCountry" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F2B94B]/15 text-[#F2B94B] border border-[#F2B94B]/40">Country</span>
+            <button id="btnToggleEditClient" type="button" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/5 border border-white/15 text-slate-300 hover:text-white flex items-center gap-1">
+              <i data-lucide="pencil" class="w-2.5 h-2.5"></i>
+              <span>Edit</span>
+            </button>
+          </div>
+          <p id="chatModalMeta" class="text-[10px] text-slate-400 mt-0.5 truncate">Service • Source</p>
+        </div>
+        <button id="btnCloseChatModal" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Inline Edit Client Real Name & Country -->
+      <form id="formEditClientInfo" class="hidden mt-2.5 p-2.5 rounded-xl bg-[#090D16] border border-[#19E69B]/35 space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-0.5">Real Client Name</label>
+            <input id="inputEditClientName" type="text" required placeholder="e.g. Daniel Carter"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-[#121827] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-0.5">Country</label>
+            <input id="inputEditClientCountry" type="text" required list="countrySuggestions" placeholder="e.g. USA, UK, UAE"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-[#121827] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]" />
+            <datalist id="countrySuggestions">
+              <option value="USA"></option>
+              <option value="UK"></option>
+              <option value="UAE"></option>
+              <option value="Canada"></option>
+              <option value="Australia"></option>
+              <option value="Europe"></option>
+              <option value="Global"></option>
+            </datalist>
+          </div>
+        </div>
+        <div class="flex justify-end gap-1.5">
+          <button id="btnCancelEditClient" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 text-[10px] font-semibold">Cancel</button>
+          <button type="submit" class="px-3 py-1 rounded-lg bg-[#19E69B] text-[#070A11] text-[10px] font-bold">Save Details</button>
+        </div>
+      </form>
+
+      <div id="chatMessagesBox" class="flex-1 overflow-y-auto no-scrollbar py-3 space-y-2.5 min-h-[170px]"></div>
+
+      <!-- Pitch Mode Switcher (1 Watermarked Sample vs 1st-Client Test Edit) -->
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
+        <span id="chatPitchModeLabel" class="text-[10px] text-slate-400">Mode: 1 Watermarked Sample</span>
+        <button id="btnSwitchChatPitchMode" type="button"
+          class="px-2.5 py-1 rounded-lg bg-[#F2B94B]/12 border border-[#F2B94B]/40 text-[#F2B94B] text-[10px] font-bold hover:bg-[#F2B94B]/20 transition">
+          Use 1st-Client Test Edit
+        </button>
+      </div>
+
+      <!-- Quick Status Buttons (Sent / Failed / Connected) -->
+      <div class="grid grid-cols-3 gap-1.5 pt-2">
+        <button id="btnMarkSent" type="button" class="py-1.5 rounded-lg bg-[#F2B94B]/12 border border-[#F2B94B]/40 text-[#F2B94B] text-[10px] font-bold">
+          Sent ✓ (Follow-Up)
+        </button>
+        <button id="btnMarkFailed" type="button" class="py-1.5 rounded-lg bg-[#F43F5E]/12 border border-[#F43F5E]/40 text-[#FB7185] text-[10px] font-bold">
+          DM Failed ✕
+        </button>
+        <button id="btnMarkConnected" type="button" class="py-1.5 rounded-lg bg-[#38BDF8]/12 border border-[#38BDF8]/40 text-[#38BDF8] text-[10px] font-bold">
+          Connected ★
+        </button>
+      </div>
+
+      <!-- Direct Real Outreach Action Bar -->
+      <div class="flex items-center gap-2 py-2">
+        <a id="btnDirectDmLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex-1 py-2 px-3 rounded-xl bg-[#19E69B] text-[#070A11] font-bold text-[11px] text-center hover:brightness-110 transition">
+          Send Real DM (Pre-filled)
+        </a>
+        <button id="btnCopyDraftPitch" type="button"
+          class="py-2 px-3 rounded-xl bg-[#F2B94B]/15 border border-[#F2B94B]/45 text-[#F2B94B] font-bold text-[11px]">
+          Copy Pitch
+        </button>
+      </div>
+
+      <!-- Log Client Reply -> Instant MIRA Creative Reply -->
+      <form id="formSendChat" class="flex gap-2 pt-1">
+        <input id="inputChatMsg" type="text" required placeholder="Paste client's reply here to get instant reply..."
+          class="flex-1 px-3 py-2 rounded-xl bg-[#090D16] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]" />
+        <button type="submit" class="px-3 py-2 rounded-xl bg-[#151C2E] border border-[#19E69B]/50 text-[#19E69B] font-bold text-xs whitespace-nowrap">
+          Reply
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD CLIENT MANUALLY ==================== -->
+  <div id="modalAddLead" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="obsidian-card w-full max-w-[410px] p-4 border border-white/15">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#F2B94B]"></span>
+          Add Editing / Web Client
+        </h3>
+        <button id="btnCloseAddModal" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="formAddLead" class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Client Name</label>
+          <input id="inputLeadName" type="text" required placeholder="e.g. Daniel Carter"
+            class="w-full px-3 py-2 rounded-xl bg-[#090D16] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Country</label>
+            <select id="inputLeadRegion" class="w-full px-2.5 py-2 rounded-xl bg-[#090D16] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]">
+              <option value="USA">USA</option>
+              <option value="UK">UK</option>
+              <option value="UAE">UAE</option>
+              <option value="Canada">Canada</option>
+              <option value="Global">Global</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Work Needed</label>
+            <select id="inputLeadService" class="w-full px-2.5 py-2 rounded-xl bg-[#090D16] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]">
+              <option value="Video Editing">Video Editing</option>
+              <option value="Website Design">Website Design</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Email or Profile Link</label>
+          <input id="inputLeadContact" type="text" required placeholder="e.g. client@brand.com"
+            class="w-full px-3 py-2 rounded-xl bg-[#090D16] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]" />
+        </div>
+
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-[#19E69B] text-[#070A11] font-bold text-xs mt-1 hover:brightness-110 transition">
+          Save &amp; Draft Pitch
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SAVED CLIENTS LIST ==================== -->
+  <div id="modalSheets" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="obsidian-card w-full max-w-[410px] p-4 border border-[#F2B94B]/30">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-[#F2B94B] flex items-center gap-2">
+          <i data-lucide="table" class="w-4 h-4"></i>
+          Filtered Clients List
+        </h3>
+        <button id="btnCloseSheets" type="button" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="max-h-56 overflow-auto rounded-xl border border-white/10 bg-[#090D16] mb-3">
+        <table class="w-full text-left text-[10px]">
+          <thead class="bg-[#131A2A] text-slate-300 sticky top-0">
+            <tr>
+              <th class="p-2">Client</th>
+              <th class="p-2">Work</th>
+              <th class="p-2">Country</th>
+              <th class="p-2">Status</th>
+            </tr>
+          </thead>
+          <tbody id="sheetPreviewBody" class="divide-y divide-white/5 text-slate-300"></tbody>
+        </table>
+      </div>
+
+      <div class="flex gap-2">
+        <a id="btnOpenDriveSheetModal" href="https://docs.google.com/spreadsheets/d/1fCDRu3gR8Oph9sABItE3RRVeyJKnCQDZZ2pW1v87xLY/edit" target="_blank" rel="noopener noreferrer"
+          class="flex-1 py-2 rounded-xl bg-[#19E69B] text-[#070A11] font-bold text-xs text-center">
+          Open Drive Sheet ↗
+        </a>
+        <button id="btnDownloadCsvModal" type="button"
+          class="px-3 py-2 rounded-xl bg-[#F2B94B]/15 border border-[#F2B94B]/45 text-[#F2B94B] font-bold text-xs">
+          CSV
+        </button>
+        <button id="btnResetDemo" type="button"
+          class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:text-white">
+          Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#131B2E] border border-[#19E69B]/60 text-xs font-semibold text-white shadow-2xl flex items-center gap-2 max-w-[90vw]">
+    <span class="w-2 h-2 rounded-full bg-[#19E69B]"></span>
+    <span id="toastText">Updated!</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mira_creative_clients_v7';
+
+      // STRICT PROJECT CLIENT FILTERS: ONLY VIDEO EDITING & WEBSITE DESIGN (ZERO FULL-TIME OFFICE JOBS)
+      const VIDEO_REGEX = /\b(video\s?edit(or|ing)?|reels?|shorts?|tiktok\s?edit|youtube\s?edit(or|ing)?|premiere|capcut|after\s?effects|davinci|motion\s?graphics|short[\s-]?form\s?video|clip\s?editor)\b/i;
+      const WEB_REGEX = /\b(web(site)?\s?design(er|ing)?|landing\s?page|shopify|wordpress|webflow|framer|wix|squarespace|ui\s?\/?\s?ux|figma|redesign\s?(my\s?|our\s?)?web(site)?|e[\s-]?commerce\s?(site|store|web))\b/i;
+      const BLOCK_REGEX = /\b(office\s?assistant|customer\s?support|customer\s?service|inside\s?sales|call\s?center|full[\s-]?time\s?employee|account\s?executive|recruiter|hr\s?manager|nurse|medical|bookkeeper|accountant|data\s?entry|no\s?budget|unpaid|volunteer|for\s?free|doing\s?free\s?work)\b|\(free\)|\[free\]/i;
+      const JOB_SEEKER_REGEX = /\[for\s?hire\]|\(for\s?hire\)|\bfor\s?hire\b|\bhire\s?me\b|\bmy\s?(portfolio|showreel|reel)\b|\b(finding|looking\s?for|searching\s?for|seeking|need(ing)?|want(ing)?)\s+(an?\s+)?((video\s?)?edit(ing|or)?|web(\s?design)?|design(ing)?|freelance|remote|paid)?\s*(jobs?|work|gigs?|clients?|projects?|opportunities?|roles?|positions?)\b|\b(available|open)\s+(for|to)\s+(hire|work|editing|design|projects?|clients?|commissions?)\b|\boffering\s+(my\s+)?(video\s?editing|editing|web\s?design|design|services)\b|\bi('?m|\s+am)\s+(an?\s+)?(freelance\s+|professional\s+|experienced\s+|skilled\s+)?(video\s?editor|editor|web\s?designer|website\s?designer|graphic\s?designer|designer|developer)\b|\bi\s+(can|will)\s+(edit|design|build|redesign)\s+(your|for\s+you)\b|\b(editor|designer)\s+(here|available|looking\s?for\s?(work|clients?|jobs?))\b|\b(dm|message)\s+me\s+(for|if\s+you\s+need)\s+(edits?|editing|design|rates|portfolio|work)\b|\bdoing\s+(cheap|free|video)?\s*edits?\b/i;
+      const HIRING_CLIENT_REGEX = /\[hiring\]|\(hiring\)|\bhiring\b|\b(looking\s?for|looking\s?to\s?hire|in\s?need\s?of|searching\s?for|seeking|need|want|wanted)\s+(an?\s+)?((good|great|skilled|experienced|reliable|affordable|long[\s-]?term|short[\s-]?form|youtube|tiktok|reels?|ig|instagram|video|web|website|shopify|wordpress|webflow|landing\s?page)\s+){0,3}(video\s?editor|editor|web\s?designer|website\s?designer|designer|freelancer|agency|studio)\b|\b(need|want|looking\s?for)\s+(someone|help)\s+(to\s+)?(edit|design|build|make|create|redesign)\b|\bneed\s+(my|our|a|an)\s+(?:\w+\s+){0,2}(video|videos|reel|reels|short|shorts|youtube|website|site|landing\s?page|shopify|store)\s+(edited|designed|built|redesigned|made)\b|\bpaid\s+(gig|project|edit|editing|work)\b/i;
+
+      const STARTER_CLIENTS = [
+        {
+          id: 'starter-video-1',
+          name: 'Daniel Carter',
+          country: 'USA',
+          service: 'Video Editing',
+          source: 'Sample (Tap Find Live Clients)',
+          score: 95,
+          isLive: false,
+          postUrl: 'https://www.reddit.com/r/HireAnEditor/',
+          dmUrl: 'https://www.reddit.com/r/HireAnEditor/',
+          contact: 'reddit.com/r/HireAnEditor',
+          stage: 'Ready to Pitch',
+          updatedAt: 'Ready',
+          requirement: '[Hiring] Need short-form Reels & YouTube Shorts video editor for 20 clips/month',
+          messages: [
+            { sender: 'bot', text: 'Hi Daniel! Saw your post looking for a short-form video editor. At MIRA Creative, we edit high-retention Reels & YouTube Shorts with crisp captions and 24-48h turnaround. Happy to share 1 watermarked sample of our editing style—want me to send it over?', time: 'Prepared' }
+          ]
+        },
+        {
+          id: 'starter-web-2',
+          name: 'Chloe Bennett',
+          country: 'UK',
+          service: 'Website Design',
+          source: 'Sample (Tap Find Live Clients)',
+          score: 92,
+          isLive: false,
+          postUrl: 'https://www.reddit.com/r/DesignJobs/',
+          dmUrl: 'https://www.reddit.com/r/DesignJobs/',
+          contact: 'reddit.com/r/DesignJobs',
+          stage: 'Ready to Pitch',
+          updatedAt: 'Ready',
+          requirement: '[Hiring] Need a modern Shopify / landing page website designer for our brand',
+          messages: [
+            { sender: 'bot', text: 'Hi Chloe! Saw your post for a website designer. At MIRA Creative, we design fast, high-converting Shopify, WordPress & custom landing pages with quick turnaround. Happy to share 1 sample of our website design work—want to take a look?', time: 'Prepared' }
+          ]
+        }
+      ];
+
+      let state = {
+        clients: loadClients(),
+        activeTab: 'leads',
+        stageFilter: null,
+        serviceFilter: 'All',
+        botActive: true,
+        srcVideo: true,
+        srcDesign: true,
+        srcForHire: true,
+        firstClientTestMode: false,
+        autoScanRunning: false,
+        soundEnabled: true,
+        isFetching: false,
+        activeChatClientId: null,
+        logs: [
+          { time: 'Ready', text: 'Job boards removed. Only direct Video Editing & Website Design project clients.' }
+        ]
+      };
+
+      let autoScanTimer = null;
+      let toastTimer = null;
+
+      function loadClients() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              parsed.forEach((c) => {
+                if (c.messages && c.messages[0] && /2 matching samples|2 recent website/i.test(c.messages[0].text)) {
+                  const freshPitch = buildCustomPitch(c.name, c.service, c.requirement, !!c.realNameSet, false);
+                  c.messages[0].text = freshPitch;
+                  if (c.dmUrl && c.dmUrl.includes('reddit.com/message/compose')) {
+                    const author = String(c.contact || '').replace(/^reddit\.com\/u\//i, '') || c.name;
+                    c.dmUrl =
+                      'https://www.reddit.com/message/compose/?to=' + encodeURIComponent(author) +
+                      '&subject=' + encodeURIComponent('Re: ' + String(c.requirement || '').slice(0, 60)) +
+                      '&message=' + encodeURIComponent(freshPitch);
+                  }
+                }
+              });
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(STARTER_CLIENTS));
+      }
+
+      function saveClients() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.clients));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function stripHtml(html) {
+        return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function playChime() {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(640, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(960, ctx.currentTime + 0.11);
+          gain.gain.setValueAtTime(0.07, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        document.getElementById('toastText').textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function classifyStrictNiche(title, body, defaultNiche) {
+        const combined = title + ' ' + body;
+        if (BLOCK_REGEX.test(combined)) return null;
+        if (VIDEO_REGEX.test(title) || VIDEO_REGEX.test(combined)) {
+          if (WEB_REGEX.test(title) && !VIDEO_REGEX.test(title)) return 'Website Design';
+          return 'Video Editing';
+        }
+        if (WEB_REGEX.test(title) || WEB_REGEX.test(combined)) {
+          return 'Website Design';
+        }
+        return defaultNiche || null;
+      }
+
+      function detectCountry(text) {
+        const t = String(text || '').toLowerCase();
+        if (/\b(usa|us|united states|austin|miami|dallas|new york|california|texas|usd|\$)\b/.test(t)) return 'USA';
+        if (/\b(uk|united kingdom|london|manchester|gbp|£)\b/.test(t)) return 'UK';
+        if (/\b(uae|dubai|abu dhabi|aed)\b/.test(t)) return 'UAE';
+        if (/\b(canada|toronto|vancouver|cad)\b/.test(t)) return 'Canada';
+        if (/\b(australia|sydney|melbourne|aud)\b/.test(t)) return 'Australia';
+        if (/\b(europe|eu|germany|france|netherlands|eur|€)\b/.test(t)) return 'Europe';
+        return 'Global';
+      }
+
+      function scoreLead(title, body) {
+        const t = (title + ' ' + body).toLowerCase();
+        let score = 82;
+        if (/(\$|€|£|\bbudget\b|\bpaid\b|\bmonthly\b|\bretainer\b|\blong[\s-]?term\b)/.test(t)) score += 10;
+        if (/(urgent|asap|immediately|this week|ongoing)/.test(t)) score += 6;
+        return Math.min(98, score);
+      }
+
+      function formatAgoFromDate(dateVal) {
+        if (!dateVal) return 'Live';
+        const ms = typeof dateVal === 'number' ? dateVal * 1000 : Date.parse(dateVal);
+        if (isNaN(ms)) return 'Live';
+        const diffMin = Math.max(1, Math.floor((Date.now() - ms) / 60000));
+        if (diffMin < 60) return diffMin + 'm ago';
+        const hrs = Math.floor(diffMin / 60);
+        if (hrs < 24) return hrs + 'h ago';
+        return Math.floor(hrs / 24) + 'd ago';
+      }
+
+      function getFriendlyGreeting(name, isRealName) {
+        if (!isRealName) return 'Hi there!';
+        const first = String(name || '').trim().split(/\s+/)[0];
+        return first ? 'Hi ' + first + '!' : 'Hi there!';
+      }
+
+      function buildCustomPitch(name, service, title, isRealName, useFirstClientTest) {
+        const greeting = getFriendlyGreeting(name, isRealName);
+        const cleanTitle = String(title || '').replace(/\[hiring\]/i, '').trim().slice(0, 68);
+        const testOffer = typeof useFirstClientTest === 'boolean' ? useFirstClientTest : state.firstClientTestMode;
+        if (service === 'Video Editing') {
+          if (testOffer) {
+            return (
+              greeting + ' Saw your post ("' + cleanTitle + '"). ' +
+              'At MIRA Creative, we edit high-retention Reels, Shorts, and YouTube videos with crisp captions and 24-48h turnaround. ' +
+              'I can edit 1 quick test video for you with a watermark so you can check our quality first—want to send a clip?'
+            );
+          }
+          return (
+            greeting + ' Saw your post ("' + cleanTitle + '"). ' +
+            'At MIRA Creative, we edit high-retention Reels, Shorts, and YouTube videos with crisp captions and 24-48h turnaround. ' +
+            'Happy to share 1 watermarked sample of our editing style—want me to send it over?'
+          );
+        }
+        return (
+          greeting + ' Saw your post ("' + cleanTitle + '"). ' +
+          'At MIRA Creative, we design clean, mobile-first websites (Shopify, WordPress, Webflow & high-converting landing pages) with fast delivery. ' +
+          'Happy to share 1 sample of our website design work—want to take a look?'
+        );
+      }
+
+      const FOLLOW_UP_MS = 48 * 60 * 60 * 1000;
+
+      function buildFollowUpText(client) {
+        const greeting = getFriendlyGreeting(client.name, !!client.realNameSet);
+        return (
+          greeting + ' Just following up on my earlier message from MIRA Creative—still happy to share 1 watermarked sample of our ' +
+          client.service.toLowerCase() + ' work whenever you are ready!'
+        );
+      }
+
+      function getFollowUpMeta(client) {
+        if (!client || client.stage !== 'Pitched') return { state: 'none', label: '' };
+        if (client.followUpSentAt) return { state: 'done', label: 'Follow-Up Sent ✓' };
+        const pitchedAt = client.pitchedAt || Date.now();
+        const remaining = (pitchedAt + FOLLOW_UP_MS) - Date.now();
+        if (remaining <= 0) {
+          return { state: 'due', label: '2-Day Follow-Up Due!' };
+        }
+        const totalHrs = Math.max(1, Math.ceil(remaining / 3600000));
+        const days = Math.floor(totalHrs / 24);
+        const hrs = totalHrs % 24;
+        const timeStr = days > 0 ? (days + 'd ' + hrs + 'h') : (hrs + 'h');
+        return { state: 'waiting', label: 'Follow-Up in ' + timeStr };
+      }
+
+      function checkAutoFollowUps() {
+        let changed = false;
+        let newlyDue = 0;
+        const now = Date.now();
+        state.clients.forEach((c) => {
+          if (c.stage !== 'Pitched' || c.followUpSentAt) return;
+          if (!c.pitchedAt) {
+            c.pitchedAt = now;
+            changed = true;
+          }
+          if (now - c.pitchedAt >= FOLLOW_UP_MS && !c.followUpDrafted) {
+            const followMsg = buildFollowUpText(c);
+            c.messages = c.messages || [];
+            c.messages.push({ sender: 'bot', text: followMsg, time: '2-Day Auto Follow-Up' });
+            c.followUpDrafted = true;
+            c.updatedAt = 'Follow-up due';
+            addLog('2-Day Follow-Up ready for ' + c.name + ' (' + c.service + ')', 'ok');
+            changed = true;
+            newlyDue++;
+          }
+        });
+        if (changed) {
+          saveClients();
+          renderAll();
+          if (newlyDue > 0) {
+            playChime();
+            showToast(newlyDue + ' client follow-up(s) ready (2 days passed)!');
+          }
+        }
+      }
+
+      function buildFollowUpDmUrl(client) {
+        if (!client.dmUrl || !client.dmUrl.includes('reddit.com/message/compose')) {
+          return client.dmUrl || client.postUrl || '#';
+        }
+        const author = String(client.contact || '').replace(/^reddit\.com\/u\//i, '') || client.name;
+        const followText = buildFollowUpText(client);
+        return (
+          'https://www.reddit.com/message/compose/?to=' + encodeURIComponent(author) +
+          '&subject=' + encodeURIComponent('Follow-up: ' + String(client.requirement || '').slice(0, 52)) +
+          '&message=' + encodeURIComponent(followText)
+        );
+      }
+
+      function getStatusBadgeHtml(clientOrStage) {
+        const stage = typeof clientOrStage === 'string' ? clientOrStage : (clientOrStage && clientOrStage.stage);
+        if (stage === 'Pitched') {
+          const meta = typeof clientOrStage === 'object' ? getFollowUpMeta(clientOrStage) : { state: 'waiting', label: 'Follow-Up Only' };
+          if (meta.state === 'due') {
+            return '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#F2B94B] text-[#070A11] animate-pulse">⚡ 2-Day Follow-Up Due!</span>';
+          }
+          if (meta.state === 'done') {
+            return '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#19E69B]/18 text-[#19E69B] border border-[#19E69B]/45">Follow-Up Sent ✓</span>';
+          }
+          return '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#F2B94B]/18 text-[#F2B94B] border border-[#F2B94B]/45">Sent ✓ • ' + meta.label + '</span>';
+        }
+        if (stage === 'Failed') {
+          return '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#F43F5E]/18 text-[#FB7185] border border-[#F43F5E]/45">DM Failed ✕</span>';
+        }
+        if (stage === 'Connected') {
+          return '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#38BDF8]/18 text-[#38BDF8] border border-[#38BDF8]/45">Connected ★</span>';
+        }
+        return '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#19E69B]/15 text-[#19E69B] border border-[#19E69B]/40">Not Messaged</span>';
+      }
+
+      function buildSmartReply(client, clientReplyText) {
+        const lower = clientReplyText.toLowerCase();
+        const namePart = client.realNameSet ? ', ' + client.name.trim().split(/\s+/)[0] : '';
+        if (lower.includes('price') || lower.includes('rate') || lower.includes('cost') || lower.includes('budget') || lower.includes('charge')) {
+          return (
+            'Thanks for asking' + namePart + '! We keep our ' + client.service +
+            ' rates flexible—either fixed per-project or a simple monthly package. ' +
+            'What scope or budget range do you have in mind so I can give you an exact quote?'
+          );
+        }
+        if (lower.includes('sample') || lower.includes('portfolio') || lower.includes('work') || lower.includes('example')) {
+          const sampleDesc = client.service === 'Video Editing' ? '1 watermarked video editing sample' : '1 website design sample';
+          return (
+            'Sending over ' + sampleDesc + ' right now' + namePart +
+            '! Let me know if this style fits what you are looking for—we can get started right away.'
+          );
+        }
+        if (lower.includes('call') || lower.includes('zoom') || lower.includes('meet') || lower.includes('yes') || lower.includes('sure')) {
+          client.stage = 'Connected';
+          const tzText = client.country && client.country !== 'Global' ? ' in your ' + client.country + ' timezone' : '';
+          return (
+            'Awesome' + namePart + '! Let us do a quick 10-min call' + tzText +
+            '. What time works best for you?'
+          );
+        }
+        return (
+          'Got it' + namePart + '! We can start on your ' + client.service +
+          ' within 24-48 hours. Should I send over the quick brief questions so we can kick off?'
+        );
+      }
+
+      function parseRedditPostToLead(sub, raw, defaultNiche) {
+        const title = raw.title || '';
+        const body = raw.body || '';
+        const author = String(raw.author || '').replace(/^\/?u\//i, '').trim();
+        if (!author || author === '[deleted]' || author === 'AutoModerator') return null;
+
+        // Strictly block job-seekers / freelancers advertising themselves (in title OR body)
+        const fullText = title + ' ' + body;
+        if (JOB_SEEKER_REGEX.test(title) || JOB_SEEKER_REGEX.test(fullText)) return null;
+
+        // Strictly require genuine client hiring intent across ALL subreddits
+        const hasHiringIntent = HIRING_CLIENT_REGEX.test(title) || HIRING_CLIENT_REGEX.test(fullText);
+        if (!hasHiringIntent) return null;
+
+        const service = classifyStrictNiche(title, body, defaultNiche);
+        if (!service) return null;
+
+        const country = detectCountry(title + ' ' + body);
+        const score = scoreLead(title, body);
+        const pitch = buildCustomPitch(author, service, title, false);
+        const dmUrl =
+          'https://www.reddit.com/message/compose/?to=' +
+          encodeURIComponent(author) +
+          '&subject=' +
+          encodeURIComponent('Re: ' + title.slice(0, 60)) +
+          '&message=' +
+          encodeURIComponent(pitch);
+
+        return {
+          id: 'rd-' + sub + '-' + (raw.id || author + '-' + title.slice(0, 18)),
+          name: author,
+          country,
+          service,
+          source: 'r/' + sub,
+          score,
+          isLive: true,
+          postUrl: raw.postUrl || ('https://www.reddit.com/r/' + sub + '/'),
+          dmUrl,
+          contact: 'reddit.com/u/' + author,
+          stage: 'Ready to Pitch',
+          updatedAt: formatAgoFromDate(raw.date),
+          requirement: title.slice(0, 145),
+          messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
+        };
+      }
+
+      // Uses CORS-friendly RSS2JSON first (works reliably on mobile browsers), with direct Reddit JSON fallback
+      async function fetchRedditCommunity(sub, defaultNiche) {
+        const rssUrl = 'https://www.reddit.com/r/' + sub + '/new/.rss';
+        try {
+          const proxyUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+          const res = await fetch(proxyUrl);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.status === 'ok' && Array.isArray(data.items)) {
+              const leads = [];
+              data.items.forEach((it) => {
+                const lead = parseRedditPostToLead(sub, {
+                  id: it.guid || it.link,
+                  title: it.title || '',
+                  body: stripHtml(it.description || it.content || ''),
+                  author: it.author || '',
+                  postUrl: it.link || '',
+                  date: it.pubDate
+                }, defaultNiche);
+                if (lead) leads.push(lead);
+              });
+              return { error: false, items: leads };
+            }
+          }
+        } catch (e) {}
+
+        // Fallback: direct Reddit JSON
+        try {
+          const res = await fetch('https://www.reddit.com/r/' + sub + '/new.json?limit=25', {
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const posts = (data && data.data && data.data.children) || [];
+          const leads = [];
+          posts.forEach((item) => {
+            const p = item.data || {};
+            const lead = parseRedditPostToLead(sub, {
+              id: p.id,
+              title: p.title || '',
+              body: p.selftext || '',
+              author: p.author || '',
+              postUrl: 'https://www.reddit.com' + (p.permalink || ''),
+              date: p.created_utc
+            }, defaultNiche);
+            if (lead) leads.push(lead);
+          });
+          return { error: false, items: leads };
+        } catch (err) {
+          return { error: true, items: [] };
+        }
+      }
+
+      async function fetchAllLiveLeads() {
+        if (!state.botActive) {
+          showToast('Turn Bot ON first to scan live clients');
+          return;
+        }
+        if (state.isFetching) return;
+        state.isFetching = true;
+
+        const btnText = document.getElementById('fetchBtnText');
+        const radarIcon = document.getElementById('botRadarIcon');
+        const noticeBox = document.getElementById('liveNoticeBox');
+        btnText.textContent = 'Scanning...';
+        if (radarIcon) radarIcon.classList.add('spin-anim');
+        noticeBox.classList.add('hidden');
+
+        const tasks = [];
+        if (state.srcVideo) {
+          tasks.push(fetchRedditCommunity('HireAnEditor', 'Video Editing'));
+          tasks.push(fetchRedditCommunity('VideoEditingRequests', 'Video Editing'));
+        }
+        if (state.srcDesign) {
+          tasks.push(fetchRedditCommunity('DesignJobs', null));
+        }
+        if (state.srcForHire) {
+          tasks.push(fetchRedditCommunity('forhire', null));
+          tasks.push(fetchRedditCommunity('freelance_forhire', null));
+        }
+
+        const settled = await Promise.all(tasks);
+        const fetched = [];
+        let anySuccess = false;
+
+        settled.forEach((r) => {
+          if (!r.error) anySuccess = true;
+          if (r.items && r.items.length) fetched.push(...r.items);
+        });
+
+        if (fetched.length > 0) {
+          state.clients = state.clients.filter((c) => c.isLive || c.id.startsWith('manual-'));
+        }
+
+        const existingIds = new Set(state.clients.map((c) => c.id));
+        let addedCount = 0;
+        let firstNewId = null;
+
+        fetched.sort((a, b) => b.score - a.score).forEach((lead) => {
+          if (!existingIds.has(lead.id)) {
+            state.clients.unshift(lead);
+            existingIds.add(lead.id);
+            addedCount += 1;
+            if (!firstNewId) firstNewId = lead.id;
+          }
+        });
+
+        state.isFetching = false;
+        btnText.textContent = 'Find Live Clients';
+        if (radarIcon) radarIcon.classList.remove('spin-anim');
+
+        if (addedCount > 0) {
+          state.logs.unshift({
+            time: 'Just now',
+            text: 'Found ' + addedCount + ' direct Video Editing & Website Design project clients from Reddit.'
+          });
+          saveClients();
+          playChime();
+          renderAll(firstNewId);
+          showToast('Found ' + addedCount + ' live project clients!');
+        } else if (anySuccess) {
+          state.logs.unshift({ time: 'Just now', text: 'Scan complete — all current project clients are already in your list.' });
+          renderLogs();
+          showToast('Up to date — tap again in a few mins');
+        } else {
+          noticeBox.textContent =
+            'Reddit live feed is temporarily rate-limited or blocked on this network. Tap "Find Live Clients" again in 30 seconds or open in Chrome.';
+          noticeBox.classList.remove('hidden');
+          state.logs.unshift({ time: 'Just now', text: 'Reddit feed temporarily unavailable on current network.' });
+          renderLogs();
+          showToast('Feed busy — retry in 30s');
+        }
+      }
+
+      function toggleAutoScan() {
+        state.autoScanRunning = !state.autoScanRunning;
+        const label = document.getElementById('autoHuntLabel');
+        const btn = document.getElementById('btnToggleAutoHunt');
+        if (autoScanTimer) {
+          clearInterval(autoScanTimer);
+          autoScanTimer = null;
+        }
+        if (state.autoScanRunning) {
+          label.textContent = 'Auto-Scan: ON';
+          btn.className = 'py-2.5 px-3 rounded-xl bg-[#F2B94B]/20 border border-[#F2B94B] text-[#F2B94B] font-bold text-xs flex items-center justify-center gap-1.5 transition';
+          showToast('Auto-Scan ON (checks every 2 min)');
+          fetchAllLiveLeads();
+          autoScanTimer = setInterval(() => {
+            if (state.botActive && state.autoScanRunning) fetchAllLiveLeads();
+          }, 120000);
+        } else {
+          label.textContent = 'Auto-Scan: OFF';
+          btn.className = 'py-2.5 px-3 rounded-xl bg-[#151C2E] border border-[#F2B94B]/45 text-[#F2B94B] font-bold text-xs flex items-center justify-center gap-1.5 transition';
+          showToast('Auto-Scan paused');
+        }
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        ['leads', 'bot', 'chats'].forEach((t) => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-tab') === tab;
+          btn.className = active
+            ? 'tab-btn pill-emerald-active rounded-full py-1.5 text-[11px] font-semibold text-center'
+            : 'tab-btn pill-btn text-slate-300 py-1.5 text-[11px] font-semibold text-center';
+        });
+        document.getElementById('navLeads').className =
+          'flex flex-col items-center gap-0.5 transition ' + (tab === 'leads' ? 'text-[#19E69B]' : 'text-slate-400');
+        document.getElementById('navChats').className =
+          'flex flex-col items-center gap-0.5 transition ' + (tab === 'chats' ? 'text-[#F2B94B]' : 'text-slate-400');
+      }
+
+      function getFilteredClients() {
+        return state.clients.filter((c) => {
+          const stOk = !state.stageFilter || c.stage === state.stageFilter;
+          const svOk = state.serviceFilter === 'All' || c.service === state.serviceFilter;
+          return stOk && svOk;
+        });
+      }
+
+      function renderStats() {
+        const videoCount = state.clients.filter((c) => c.service === 'Video Editing').length;
+        const webCount = state.clients.filter((c) => c.service === 'Website Design').length;
+        const ready = state.clients.filter((c) => c.stage === 'Ready to Pitch').length;
+        const pitched = state.clients.filter((c) => c.stage === 'Pitched').length;
+        const connected = state.clients.filter((c) => c.stage === 'Connected').length;
+
+        document.getElementById('statVideoLeads').textContent = videoCount;
+        document.getElementById('statWebLeads').textContent = webCount;
+        document.getElementById('statConnected').textContent = connected;
+        document.getElementById('countReady').textContent = ready;
+        document.getElementById('countPitched').textContent = pitched;
+        document.getElementById('countConnected').textContent = connected;
+      }
+
+      function renderLeads(highlightId) {
+        const container = document.getElementById('leadsList');
+        const list = getFilteredClients();
+        document.getElementById('leadsCountBadge').textContent = list.length + ' Active';
+
+        const parts = [];
+        if (state.stageFilter) parts.push(state.stageFilter);
+        if (state.serviceFilter !== 'All') parts.push(state.serviceFilter);
+        document.getElementById('leadsFilterLabel').textContent =
+          parts.length ? 'Filtered: ' + parts.join(' • ') : 'Direct Reddit project clients (no job boards)';
+        document.getElementById('btnClearFilters').classList.toggle('hidden', parts.length === 0);
+
+        if (list.length === 0) {
+          container.innerHTML =
+            '<div class="text-center py-6 px-3 rounded-xl bg-[#090D16] border border-white/5">' +
+            '<p class="text-xs text-slate-400">No project clients match this filter yet.</p>' +
+            '<p class="text-[11px] text-[#19E69B] mt-1">Tap "Find Live Clients" to scan Reddit hiring posts.</p>' +
+            '</div>';
+          return;
+        }
+
+        const dueCount = state.clients.filter((c) => getFollowUpMeta(c).state === 'due').length;
+        const dueBanner = document.getElementById('followUpDueBanner');
+        const dueText = document.getElementById('followUpDueText');
+        if (dueBanner && dueText) {
+          if (dueCount > 0) {
+            dueText.textContent = '⚡ ' + dueCount + ' Client Follow-Up Ready (2 Days Passed)';
+            dueBanner.classList.remove('hidden');
+          } else {
+            dueBanner.classList.add('hidden');
+          }
+        }
+        const sortedList = list.slice().sort((a, b) => (getFollowUpMeta(b).state === 'due' ? 1 : 0) - (getFollowUpMeta(a).state === 'due' ? 1 : 0));
+
+        container.innerHTML = sortedList.map((c) => {
+          const liveTag = c.isLive
+            ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#19E69B]/20 text-[#19E69B] border border-[#19E69B]/50">LIVE</span>'
+            : '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-white/5 text-slate-400 border border-white/10">SAMPLE</span>';
+
+          const workBadge = c.service === 'Video Editing'
+            ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#19E69B]/12 text-[#19E69B] border border-[#19E69B]/35">Video Editing</span>'
+            : '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#38BDF8]/12 text-[#38BDF8] border border-[#38BDF8]/35">Website Design</span>';
+
+          const flash = highlightId && c.id === highlightId ? 'new-lead-flash' : '';
+
+          const isSent = c.stage === 'Pitched';
+          const isFailed = c.stage === 'Failed';
+          const fuMeta = getFollowUpMeta(c);
+          const statusBadge = getStatusBadgeHtml(c);
+          const dmHref = isSent ? buildFollowUpDmUrl(c) : c.dmUrl;
+          const dmBtnHtml = isFailed
+            ? '<span class="px-2.5 py-1 rounded-lg bg-[#F43F5E]/12 border border-[#F43F5E]/35 text-[#FB7185] text-[10px] font-bold">DM Unavailable</span>'
+            : isSent
+            ? '<a href="' + escapeHtml(dmHref) + '" target="_blank" rel="noopener noreferrer" data-mark-pitched="' + c.id + '" class="dm-launch px-2.5 py-1 rounded-lg ' + (fuMeta.state === 'due' ? 'bg-[#F2B94B] text-[#070A11]' : 'bg-[#F2B94B]/18 border border-[#F2B94B]/55 text-[#F2B94B]') + ' text-[10px] font-bold">' + (fuMeta.state === 'due' ? '⚡ 1-Tap Follow-Up' : fuMeta.state === 'done' ? 'Follow-Up Again' : 'Send Follow-Up') + '</a>'
+            : '<a href="' + escapeHtml(dmHref) + '" target="_blank" rel="noopener noreferrer" data-mark-pitched="' + c.id + '" class="dm-launch px-2.5 py-1 rounded-lg bg-[#19E69B] text-[#070A11] text-[10px] font-bold hover:brightness-110 transition">1-Tap Send DM</a>';
+
+          const cardOpacity = isFailed ? 'opacity-65' : '';
+
+          return (
+            '<div class="p-3 rounded-xl bg-[#0B0F1A] border border-white/8 transition ' + flash + ' ' + cardOpacity + '">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="text-xs font-bold text-white truncate">' + escapeHtml(c.name) + '</span>' +
+                    '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#F2B94B]/15 text-[#F2B94B] border border-[#F2B94B]/35">' + escapeHtml(c.country) + '</span>' +
+                    liveTag +
+                  '</div>' +
+                  '<div class="text-[10px] text-slate-400 mt-1 flex items-center gap-1.5 flex-wrap">' +
+                    statusBadge +
+                    workBadge +
+                    '<span>•</span>' +
+                    '<span>' + escapeHtml(c.updatedAt) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<button data-action="chat" data-id="' + c.id + '" class="lead-act px-2.5 py-1 rounded-lg bg-[#19E69B]/12 border border-[#19E69B]/45 text-[#19E69B] text-[10px] font-bold whitespace-nowrap">' +
+                  'Pitch &amp; Chat' +
+                '</button>' +
+              '</div>' +
+              '<p class="text-[11px] text-slate-200 mt-2 leading-snug bg-[#080B13] p-2 rounded-lg border border-white/5">' +
+                escapeHtml(c.requirement) +
+              '</p>' +
+              '<div class="flex items-center justify-between gap-1.5 mt-2.5 pt-2 border-t border-white/5">' +
+                dmBtnHtml +
+                '<div class="flex items-center gap-1.5">' +
+                  '<a href="' + escapeHtml(c.postUrl) + '" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200 text-[10px] font-semibold">View Post</a>' +
+                  '<button data-action="delete" data-id="' + c.id + '" class="lead-act px-2 py-1 rounded-lg bg-[#F43F5E]/10 border border-[#F43F5E]/30 text-[#FB7185] text-[10px] font-semibold">Del</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderChatsList() {
+        const container = document.getElementById('chatsList');
+        container.innerHTML = state.clients.map((c) => {
+          const last = c.messages && c.messages.length ? c.messages[c.messages.length - 1] : { text: c.requirement, time: c.updatedAt };
+          const workColor = c.service === 'Video Editing' ? 'text-[#19E69B]' : 'text-[#38BDF8]';
+          const statusBadge = getStatusBadgeHtml(c);
+          const rowDim = c.stage === 'Failed' ? 'opacity-65 border-[#F43F5E]/25' : c.stage === 'Pitched' ? 'border-[#F2B94B]/30' : '';
+          const actionPill = c.stage === 'Pitched'
+            ? '<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#F2B94B]/18 text-[#F2B94B]">Follow-Up</span>'
+            : c.stage === 'Failed'
+            ? '<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#F43F5E]/18 text-[#FB7185]">Failed</span>'
+            : '<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#19E69B]/15 text-[#19E69B]">Open</span>';
+          return (
+            '<button data-open-chat="' + c.id + '" class="chat-row w-full text-left obsidian-card p-3.5 hover:border-[#19E69B]/45 transition flex items-start justify-between gap-2 ' + rowDim + '">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="text-xs font-bold text-white truncate">' + escapeHtml(c.name) + '</span>' +
+                  '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#F2B94B]/15 text-[#F2B94B] border border-[#F2B94B]/35">' + escapeHtml(c.country) + '</span>' +
+                  '<span class="text-[9px] font-bold ' + workColor + '">' + escapeHtml(c.service) + '</span>' +
+                '</div>' +
+                '<div class="mt-1">' + statusBadge + '</div>' +
+                '<p class="text-[11px] text-slate-300 mt-1 truncate">' + escapeHtml(last.text) + '</p>' +
+              '</div>' +
+              '<div class="text-right flex-shrink-0">' +
+                '<div class="text-[10px] text-slate-500">' + escapeHtml(c.updatedAt) + '</div>' +
+                actionPill +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderLogs() {
+        const box = document.getElementById('botLogList');
+        if (state.logs.length === 0) {
+          box.innerHTML = '<div class="text-center text-[11px] text-slate-500 py-4">No activity logs yet.</div>';
+          return;
+        }
+        box.innerHTML = state.logs.map((log) => (
+          '<div class="p-2.5 rounded-xl bg-[#090D16] border border-white/5 flex items-start justify-between gap-2">' +
+            '<span class="text-[11px] text-slate-200 leading-snug">' + escapeHtml(log.text) + '</span>' +
+            '<span class="text-[10px] text-slate-500 whitespace-nowrap">' + escapeHtml(log.time) + '</span>' +
+          '</div>'
+        )).join('');
+      }
+
+      function renderSheetPreview() {
+        const tbody = document.getElementById('sheetPreviewBody');
+        tbody.innerHTML = state.clients.map((c) => (
+          '<tr>' +
+            '<td class="p-2 font-semibold text-white">' + escapeHtml(c.name) + '</td>' +
+            '<td class="p-2 text-[#19E69B]">' + escapeHtml(c.service) + '</td>' +
+            '<td class="p-2 text-[#F2B94B]">' + escapeHtml(c.country) + '</td>' +
+            '<td class="p-2 text-slate-300">' + escapeHtml(c.stage) + '</td>' +
+          '</tr>'
+        )).join('');
+      }
+
+      function openChatModal(clientId) {
+        const client = state.clients.find((c) => c.id === clientId);
+        if (!client) return;
+        state.activeChatClientId = clientId;
+        document.getElementById('chatModalTitle').textContent = client.name;
+        document.getElementById('chatModalCountry').textContent = client.country;
+        document.getElementById('chatModalMeta').textContent = client.service + ' • ' + client.source;
+        document.getElementById('inputEditClientName').value = client.name;
+        document.getElementById('inputEditClientCountry').value = client.country;
+        document.getElementById('formEditClientInfo').classList.add('hidden');
+        const dmLink = document.getElementById('btnDirectDmLink');
+        if (client.stage === 'Pitched') {
+          dmLink.setAttribute('href', buildFollowUpDmUrl(client));
+          dmLink.textContent = 'Send Follow-Up DM';
+          dmLink.className = 'flex-1 py-2 px-3 rounded-xl bg-[#F2B94B] text-[#070A11] font-bold text-[11px] text-center hover:brightness-110 transition';
+        } else {
+          dmLink.setAttribute('href', client.dmUrl || client.postUrl || '#');
+          dmLink.textContent = 'Send Real DM (Pre-filled)';
+          dmLink.className = 'flex-1 py-2 px-3 rounded-xl bg-[#19E69B] text-[#070A11] font-bold text-[11px] text-center hover:brightness-110 transition';
+        }
+        syncChatPitchModeUI(client);
+        renderChatMessages(client);
+        document.getElementById('modalChat').classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function syncChatPitchModeUI(client) {
+        const lbl = document.getElementById('chatPitchModeLabel');
+        const btn = document.getElementById('btnSwitchChatPitchMode');
+        if (client.service !== 'Video Editing') {
+          lbl.textContent = 'Mode: 1 Design Sample';
+          btn.classList.add('hidden');
+          return;
+        }
+        btn.classList.remove('hidden');
+        if (client.isFirstClientTest) {
+          lbl.textContent = 'Mode: 1st-Client Test Video (Watermark)';
+          btn.textContent = 'Switch to 1 Sample';
+        } else {
+          lbl.textContent = 'Mode: 1 Watermarked Sample';
+          btn.textContent = 'Use 1st-Client Test Edit';
+        }
+      }
+
+      function renderChatMessages(client) {
+        const box = document.getElementById('chatMessagesBox');
+        const msgs = client.messages || [];
+        box.innerHTML = msgs.map((m) => {
+          const isClient = m.sender === 'client';
+          const badge = isClient
+            ? '<div class="text-[9px] font-bold text-slate-400 mb-0.5">' + escapeHtml(client.name) + ' (' + escapeHtml(client.country) + ')</div>'
+            : '<div class="text-[9px] font-bold text-[#19E69B] mb-0.5">MIRA Creative</div>';
+
+          return (
+            '<div class="flex ' + (isClient ? 'justify-start' : 'justify-end') + '">' +
+              '<div class="max-w-[88%] px-3 py-2 rounded-2xl text-[11px] leading-snug ' +
+                (isClient
+                  ? 'bg-[#151C2E] border border-white/10 text-slate-200 rounded-bl-sm'
+                  : 'bg-[#19E69B]/16 border border-[#19E69B]/45 text-white rounded-br-sm') + '">' +
+                badge +
+                '<div>' + escapeHtml(m.text) + '</div>' +
+                '<div class="text-[9px] text-slate-400 mt-1 text-right">' + escapeHtml(m.time) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function exportCsv() {
+        const headers = ['ClientName', 'Country', 'WorkNeeded', 'Source', 'Status', 'PostURL', 'PreparedPitch'];
+        const rows = state.clients.map((c) => {
+          const pitch = c.messages && c.messages.length ? c.messages[0].text : '';
+          return [c.name, c.country, c.service, c.source, c.stage, c.postUrl, pitch]
+            .map((v) => '"' + String(v || '').replace(/"/g, '""') + '"')
+            .join(',');
+        });
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'MIRA_Creative_Clients.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported CSV');
+      }
+
+      function updateFilterStyles() {
+        document.querySelectorAll('.stage-slot').forEach((slot) => {
+          const st = slot.getAttribute('data-stage');
+          slot.classList.remove('active-emerald', 'active-gold', 'active-blue');
+          if (state.stageFilter === st) {
+            if (st === 'Ready to Pitch') slot.classList.add('active-emerald');
+            else if (st === 'Pitched') slot.classList.add('active-gold');
+            else slot.classList.add('active-blue');
+          }
+        });
+
+        document.querySelectorAll('.region-pill').forEach((pill) => {
+          const flt = pill.getAttribute('data-filter');
+          const active = flt === state.serviceFilter;
+          pill.className = active
+            ? 'region-pill px-3 py-1 rounded-full text-[11px] font-semibold border border-[#19E69B]/60 bg-[#19E69B]/15 text-[#19E69B] whitespace-nowrap'
+            : 'region-pill px-3 py-1 rounded-full text-[11px] font-semibold border border-white/10 bg-[#141B2B] text-slate-300 whitespace-nowrap';
+        });
+      }
+
+      function renderAll(highlightId) {
+        renderStats();
+        renderLeads(highlightId);
+        renderChatsList();
+        renderLogs();
+        renderSheetPreview();
+      }
+
+      // EVENT LISTENERS
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('navLeads').addEventListener('click', () => switchTab('leads'));
+      document.getElementById('navChats').addEventListener('click', () => switchTab('chats'));
+      document.getElementById('btnCenterBot').addEventListener('click', fetchAllLiveLeads);
+      document.getElementById('btnFetchLiveLeads').addEventListener('click', fetchAllLiveLeads);
+      document.getElementById('btnRunBotHub').addEventListener('click', fetchAllLiveLeads);
+      document.getElementById('btnToggleAutoHunt').addEventListener('click', toggleAutoScan);
+
+      document.getElementById('btnToggleBot').addEventListener('click', () => {
+        state.botActive = !state.botActive;
+        if (!state.botActive && state.autoScanRunning) toggleAutoScan();
+        const btn = document.getElementById('btnToggleBot');
+        const dot = document.getElementById('botStatusDot');
+        btn.textContent = state.botActive ? 'ON' : 'PAUSED';
+        btn.className = state.botActive
+          ? 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#19E69B]/15 border border-[#19E69B]/60 text-[#19E69B] transition flex-shrink-0'
+          : 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#F43F5E]/15 border border-[#F43F5E]/60 text-[#FB7185] transition flex-shrink-0';
+        dot.className = state.botActive
+          ? 'w-2 h-2 rounded-full bg-[#19E69B] animate-pulse flex-shrink-0'
+          : 'w-2 h-2 rounded-full bg-[#F43F5E] flex-shrink-0';
+      });
+
+      function bindToggle(id, key) {
+        document.getElementById(id).addEventListener('click', () => {
+          state[key] = !state[key];
+          const el = document.getElementById(id);
+          el.textContent = state[key] ? 'ACTIVE' : 'OFF';
+          el.className = state[key]
+            ? 'px-3 py-1 rounded-full text-[10px] font-bold bg-[#19E69B]/15 border border-[#19E69B]/55 text-[#19E69B]'
+            : 'px-3 py-1 rounded-full text-[10px] font-bold bg-white/5 border border-white/15 text-slate-400';
+        });
+      }
+      bindToggle('toggleSrcVideo', 'srcVideo');
+      bindToggle('toggleSrcDesign', 'srcDesign');
+      bindToggle('toggleSrcForHire', 'srcForHire');
+      document.getElementById('toggleFirstClientMode').addEventListener('click', () => {
+        state.firstClientTestMode = !state.firstClientTestMode;
+        const el = document.getElementById('toggleFirstClientMode');
+        el.textContent = state.firstClientTestMode ? 'ON' : 'OFF';
+        el.className = state.firstClientTestMode
+          ? 'px-3 py-1 rounded-full text-[10px] font-bold bg-[#F2B94B]/20 border border-[#F2B94B] text-[#F2B94B]'
+          : 'px-3 py-1 rounded-full text-[10px] font-bold bg-white/5 border border-white/15 text-slate-400';
+        showToast(state.firstClientTestMode ? '1st-Client Test Video Offer ON' : 'Standard 1 Watermarked Sample ON');
+      });
+
+      document.getElementById('btnSwitchChatPitchMode').addEventListener('click', () => {
+        if (!state.activeChatClientId) return;
+        const client = state.clients.find((c) => c.id === state.activeChatClientId);
+        if (!client || client.service !== 'Video Editing') return;
+        client.isFirstClientTest = !client.isFirstClientTest;
+        const updatedPitch = buildCustomPitch(client.name, client.service, client.requirement, !!client.realNameSet, client.isFirstClientTest);
+        if (client.messages && client.messages.length > 0 && client.messages[0].sender === 'bot') {
+          client.messages[0].text = updatedPitch;
+        } else {
+          client.messages = [{ sender: 'bot', text: updatedPitch, time: 'Ready to send' }];
+        }
+        if (client.dmUrl && client.dmUrl.includes('reddit.com/message/compose')) {
+          const author = String(client.contact || '').replace(/^reddit\.com\/u\//i, '') || client.name;
+          client.dmUrl =
+            'https://www.reddit.com/message/compose/?to=' + encodeURIComponent(author) +
+            '&subject=' + encodeURIComponent('Re: ' + String(client.requirement || '').slice(0, 60)) +
+            '&message=' + encodeURIComponent(updatedPitch);
+          document.getElementById('btnDirectDmLink').setAttribute('href', client.dmUrl);
+        }
+        saveClients();
+        syncChatPitchModeUI(client);
+        renderChatMessages(client);
+        renderAll();
+        showToast(client.isFirstClientTest ? 'Switched to 1st-Client Watermarked Test Pitch' : 'Switched to 1 Watermarked Sample Pitch');
+      });
+
+      document.getElementById('btnClearLogs').addEventListener('click', () => {
+        state.logs = [];
+        renderLogs();
+      });
+
+      document.querySelectorAll('.stage-slot').forEach((slot) => {
+        slot.addEventListener('click', () => {
+          const st = slot.getAttribute('data-stage');
+          state.stageFilter = state.stageFilter === st ? null : st;
+          updateFilterStyles();
+          renderLeads();
+        });
+      });
+
+      document.querySelectorAll('.region-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.serviceFilter = pill.getAttribute('data-filter');
+          updateFilterStyles();
+          renderLeads();
+        });
+      });
+
+      document.getElementById('btnClearFilters').addEventListener('click', () => {
+        state.stageFilter = null;
+        state.serviceFilter = 'All';
+        updateFilterStyles();
+        renderLeads();
+      });
+
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('iconSound').setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+        if (window.lucide) window.lucide.createIcons();
+        showToast(state.soundEnabled ? 'Sound ON' : 'Sound muted');
+      });
+
+      document.getElementById('btnDownloadCsvModal').addEventListener('click', exportCsv);
+
+      document.getElementById('btnOpenSheets').addEventListener('click', () => {
+        renderSheetPreview();
+        document.getElementById('modalSheets').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseSheets').addEventListener('click', () => {
+        document.getElementById('modalSheets').classList.add('hidden');
+      });
+      document.getElementById('btnResetDemo').addEventListener('click', () => {
+        state.clients = [];
+        saveClients();
+        renderAll();
+        document.getElementById('modalSheets').classList.add('hidden');
+        showToast('Cleared — tap Find Live Clients');
+      });
+
+      document.getElementById('btnOpenAddModal').addEventListener('click', () => {
+        document.getElementById('modalAddLead').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseAddModal').addEventListener('click', () => {
+        document.getElementById('modalAddLead').classList.add('hidden');
+      });
+
+      document.getElementById('formAddLead').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inputLeadName').value.trim();
+        const country = document.getElementById('inputLeadRegion').value;
+        const service = document.getElementById('inputLeadService').value;
+        const contact = document.getElementById('inputLeadContact').value.trim();
+        if (!name) return;
+
+        const pitch = buildCustomPitch(name, service, service + ' project', true);
+        const dmUrl = contact.includes('@')
+          ? 'mailto:' + encodeURIComponent(contact) + '?subject=' + encodeURIComponent('MIRA Creative — ' + service) + '&body=' + encodeURIComponent(pitch)
+          : contact.startsWith('http') ? contact : '#';
+
+        const client = {
+          id: 'manual-' + Date.now(),
+          name,
+          country,
+          service,
+          source: 'Manual Add',
+          realNameSet: true,
+          score: 92,
+          isLive: true,
+          postUrl: dmUrl,
+          dmUrl,
+          contact,
+          stage: 'Ready to Pitch',
+          updatedAt: 'Just now',
+          requirement: 'Manual client for ' + service,
+          messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
+        };
+        state.clients.unshift(client);
+        saveClients();
+        playChime();
+        document.getElementById('formAddLead').reset();
+        document.getElementById('modalAddLead').classList.add('hidden');
+        switchTab('leads');
+        renderAll(client.id);
+        showToast('Added ' + name);
+      });
+
+      document.getElementById('leadsList').addEventListener('click', (e) => {
+        const dmBtn = e.target.closest('.dm-launch');
+        if (dmBtn) {
+          const id = dmBtn.getAttribute('data-mark-pitched');
+          const c = state.clients.find((x) => x.id === id);
+          if (c && c.stage === 'Ready to Pitch') {
+            c.stage = 'Pitched';
+            c.pitchedAt = Date.now();
+            c.followUpDrafted = false;
+            c.followUpSentAt = null;
+            saveClients();
+            renderAll();
+            showToast('Sent ✓ — 2-Day Follow-Up timer started!');
+          } else if (c && c.stage === 'Pitched') {
+            c.followUpSentAt = Date.now();
+            saveClients();
+            renderAll();
+            showToast('Follow-Up Sent ✓');
+          }
+          return;
+        }
+        const btn = e.target.closest('.lead-act');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const idx = state.clients.findIndex((c) => c.id === id);
+        if (idx === -1) return;
+
+        if (action === 'chat') {
+          openChatModal(id);
+        } else if (action === 'delete') {
+          const removed = state.clients.splice(idx, 1)[0];
+          saveClients();
+          renderAll();
+          showToast('Removed ' + removed.name);
+        }
+      });
+
+      document.getElementById('chatsList').addEventListener('click', (e) => {
+        const row = e.target.closest('.chat-row');
+        if (!row) return;
+        openChatModal(row.getAttribute('data-open-chat'));
+      });
+
+      document.getElementById('btnCloseChatModal').addEventListener('click', () => {
+        document.getElementById('modalChat').classList.add('hidden');
+      });
+
+      document.getElementById('btnToggleEditClient').addEventListener('click', () => {
+        const form = document.getElementById('formEditClientInfo');
+        form.classList.toggle('hidden');
+      });
+
+      document.getElementById('btnCancelEditClient').addEventListener('click', () => {
+        document.getElementById('formEditClientInfo').classList.add('hidden');
+      });
+
+      document.getElementById('formEditClientInfo').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!state.activeChatClientId) return;
+        const client = state.clients.find((c) => c.id === state.activeChatClientId);
+        if (!client) return;
+        const newName = document.getElementById('inputEditClientName').value.trim();
+        const newCountry = document.getElementById('inputEditClientCountry').value.trim() || 'Global';
+        if (!newName) return;
+        client.name = newName;
+        client.country = newCountry;
+        client.realNameSet = true;
+        saveClients();
+        document.getElementById('chatModalTitle').textContent = client.name;
+        document.getElementById('chatModalCountry').textContent = client.country;
+        document.getElementById('formEditClientInfo').classList.add('hidden');
+        renderChatMessages(client);
+        renderAll();
+        showToast('Updated: ' + client.name + ' (' + client.country + ')');
+      });
+
+      function setActiveClientStage(newStage, toastMsg) {
+        if (!state.activeChatClientId) return;
+        const client = state.clients.find((c) => c.id === state.activeChatClientId);
+        if (!client) return;
+        client.stage = newStage;
+        if (newStage === 'Pitched') {
+          if (!client.pitchedAt) client.pitchedAt = Date.now();
+          client.followUpDrafted = false;
+          client.followUpSentAt = null;
+        }
+        saveClients();
+        openChatModal(client.id);
+        renderAll();
+        showToast(toastMsg);
+      }
+
+      document.getElementById('btnMarkSent').addEventListener('click', () => {
+        setActiveClientStage('Pitched', 'Marked Sent ✓ — Follow-Up Only');
+      });
+
+      document.getElementById('btnMarkFailed').addEventListener('click', () => {
+        setActiveClientStage('Failed', 'Marked DM Failed / Unavailable');
+      });
+
+      document.getElementById('btnMarkConnected').addEventListener('click', () => {
+        setActiveClientStage('Connected', 'Marked Connected ★');
+      });
+
+      document.getElementById('btnDirectDmLink').addEventListener('click', () => {
+        if (!state.activeChatClientId) return;
+        const client = state.clients.find((c) => c.id === state.activeChatClientId);
+        if (client && client.stage === 'Ready to Pitch') {
+          client.stage = 'Pitched';
+          client.pitchedAt = Date.now();
+          client.followUpDrafted = false;
+          client.followUpSentAt = null;
+          saveClients();
+          renderAll();
+          showToast('Sent ✓ — 2-Day Follow-Up timer started!');
+        } else if (client && client.stage === 'Pitched') {
+          client.followUpSentAt = Date.now();
+          saveClients();
+          renderAll();
+          showToast('Follow-Up Sent ✓');
+        }
+      });
+
+      document.getElementById('btnCopyDraftPitch').addEventListener('click', () => {
+        const client = state.clients.find((c) => c.id === state.activeChatClientId);
+        if (!client || !client.messages.length) return;
+        const lastBot = [...client.messages].reverse().find((m) => m.sender === 'bot');
+        copyText(lastBot ? lastBot.text : client.messages[0].text, 'MIRA Creative reply copied!');
+      });
+
+      document.getElementById('formSendChat').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('inputChatMsg');
+        const text = input.value.trim();
+        if (!text || !state.activeChatClientId) return;
+        const client = state.clients.find((c) => c.id === state.activeChatClientId);
+        if (!client) return;
+
+        client.messages.push({ sender: 'client', text, time: 'Just now' });
+        const reply = buildSmartReply(client, text);
+        client.messages.push({ sender: 'bot', text: reply, time: 'Ready to send' });
+        if (client.stage === 'Ready to Pitch') client.stage = 'Pitched';
+        client.updatedAt = 'Just now';
+        state.logs.unshift({ time: 'Just now', text: 'Drafted reply for ' + client.name + ' (' + client.service + ')' });
+        saveClients();
+        playChime();
+        input.value = '';
+        renderChatMessages(client);
+        renderAll();
+        copyText(reply, 'Reply generated & copied!');
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) window.lucide.createIcons();
+        updateFilterStyles();
+        checkAutoFollowUps();
+      setInterval(checkAutoFollowUps, 60000);
+      renderAll();
+      toggleAutoScan();
+      });
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

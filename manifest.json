@@ -1,0 +1,25 @@
+{
+  "name": "MIRA Creative \u2014 Client Finder",
+  "short_name": "MIRA Creative",
+  "description": "Live Video Editing & Website Design Hiring Client Finder with 2-Day Auto Follow-Up and Google Drive Sync.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070A11",
+  "theme_color": "#070A11",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
