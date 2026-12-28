@@ -787,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'v13 Live: Fixed Freelancer API (removed compact=true) • Payment Verified check • Reddit + FL + HN live counts.' }
+          { time: 'Ready', text: 'v14 Live: Expanded Web Design (WordPress/Elementor/Wix/Shopify/Webflow) + Video Editing live queries • Vid/Web breakdown.' }
         ]
       };
 
@@ -1489,9 +1489,12 @@
         if (state.srcForHire) {
           addTask('Reddit', fetchRedditCommunity('forhire', null));
         }
-        // Multi-platform live sources (Freelancer.com + Hacker News Startups)
+        // Multi-platform live sources (Freelancer.com expanded Video + Web Design + HN Startups)
         addTask('FL', fetchFreelancerProjects('video editing reels youtube', 'Video Editing'));
-        addTask('FL', fetchFreelancerProjects('website design shopify landing page', 'Website Design'));
+        addTask('FL', fetchFreelancerProjects('youtube shorts tiktok video editor', 'Video Editing'));
+        addTask('FL', fetchFreelancerProjects('website design landing page', 'Website Design'));
+        addTask('FL', fetchFreelancerProjects('wordpress elementor wix website', 'Website Design'));
+        addTask('FL', fetchFreelancerProjects('shopify webflow ecommerce website', 'Website Design'));
         addTask('HN', fetchHackerNewsClients());
         // Remotive full-time/part-time job board removed so only direct Editing & Web Design project clients appear
 
@@ -1530,10 +1533,13 @@
             fetched.push(...r.items);
           }
         });
+        const vidFound = fetched.filter((x) => x.service === 'Video Editing').length;
+        const webFound = fetched.filter((x) => x.service === 'Website Design').length;
         const diagSummary =
           'Reddit: ' + (stats.Reddit.ok > 0 ? stats.Reddit.found : 'blocked') +
           ' • FL: ' + (stats.FL.ok > 0 ? stats.FL.found : 'blocked') +
-          ' • HN: ' + (stats.HN.ok > 0 ? stats.HN.found : 'blocked');
+          ' • HN: ' + (stats.HN.ok > 0 ? stats.HN.found : 'blocked') +
+          ' [' + vidFound + ' Vid / ' + webFound + ' Web]';
 
         // NEVER delete existing live, pitched, connected, or manual clients — only replace the 2 initial dummy samples once real leads arrive
         if (fetched.length > 0) {
