@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mira-creative-v10';
+const CACHE_NAME = 'mira-creative-v11';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

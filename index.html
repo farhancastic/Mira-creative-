@@ -787,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'v10 Live: Min ₹2,000+ & Payment Verified Freelancer clients only • All old leads kept safe.' }
+          { time: 'Ready', text: 'v11 Live: 6s timeouts (no stuck scan) • Live timestamps • Min ₹2,000+ & Payment Verified Freelancer clients only.' }
         ]
       };
 
@@ -1132,6 +1132,7 @@
           dmUrl,
           contact: 'reddit.com/u/' + author,
           stage: 'Ready to Pitch',
+          postedAtTs: normalizeTimestampMs(raw.date),
           updatedAt: formatAgoFromDate(raw.date),
           requirement: title.slice(0, 145),
           messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
@@ -1197,9 +1198,30 @@
         }
       }
 
+      function normalizeTimestampMs(val) {
+        if (!val) return 0;
+        if (typeof val === 'number' && Number.isFinite(val)) {
+          return val < 1e12 ? val * 1000 : val;
+        }
+        const parsed = Date.parse(String(val));
+        return Number.isFinite(parsed) ? parsed : 0;
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const ms = timeoutMs || 6000;
+        const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), ms) : null;
+        try {
+          const opts = Object.assign({}, options || {}, controller ? { signal: controller.signal } : {});
+          return await fetch(url, opts);
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
       async function fetchRedditJson(url) {
         try {
-          const res = await fetch(url);
+          const res = await fetchWithTimeout(url, {}, 5500);
           if (res.ok) {
             const data = await res.json();
             if (data && data.data && Array.isArray(data.data.children)) return data.data.children;
@@ -1207,7 +1229,7 @@
         } catch (e) {}
         try {
           const proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
-          const res = await fetch(proxy);
+          const res = await fetchWithTimeout(proxy, {}, 5500);
           if (res.ok) {
             const data = await res.json();
             if (data && data.data && Array.isArray(data.data.children)) return data.data.children;
@@ -1258,7 +1280,7 @@
         try {
           const rssUrl = 'https://www.reddit.com/r/' + sub + '/new/.rss';
           const proxyUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
-          const res = await fetch(proxyUrl);
+          const res = await fetchWithTimeout(proxyUrl, {}, 5500);
           if (res.ok) {
             const data = await res.json();
             if (data && data.status === 'ok' && Array.isArray(data.items)) {
@@ -1289,12 +1311,12 @@
         const apiUrl = 'https://www.freelancer.com/api/projects/0.1/projects/active/?query=' + encodeURIComponent(queryTerm) + '&compact=true&user_details=true&user_status=true&limit=35';
         let data = null;
         try {
-          const res = await fetch(apiUrl);
+          const res = await fetchWithTimeout(apiUrl, {}, 6000);
           if (res.ok) data = await res.json();
         } catch (e) {}
         if (!data) {
           try {
-            const res = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(apiUrl));
+            const res = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(apiUrl), {}, 6000);
             if (res.ok) data = await res.json();
           } catch (e) {}
         }
@@ -1339,6 +1361,7 @@
             dmUrl: seoUrl,
             contact: 'freelancer.com',
             stage: 'Ready to Pitch',
+            postedAtTs: normalizeTimestampMs(p.time_submitted),
             updatedAt: formatAgoFromDate(p.time_submitted),
             requirement: (title + budgetStr).slice(0, 145),
             messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
@@ -1351,7 +1374,7 @@
       async function fetchHackerNewsClients() {
         try {
           const url = 'https://hn.algolia.com/api/v1/search_by_date?query=%22video+editor%22+OR+%22website+designer%22+OR+%22shopify+designer%22&tags=(story,comment)&hitsPerPage=25';
-          const res = await fetch(url);
+          const res = await fetchWithTimeout(url, {}, 6000);
           if (!res.ok) return { error: true, items: [] };
           const data = await res.json();
           const hits = Array.isArray(data.hits) ? data.hits : [];
@@ -1383,6 +1406,7 @@
               dmUrl: postUrl,
               contact: 'HN: ' + author,
               stage: 'Ready to Pitch',
+              postedAtTs: normalizeTimestampMs(h.created_at_i),
               updatedAt: formatAgoFromDate(h.created_at_i),
               requirement: reqText,
               messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
@@ -1463,7 +1487,6 @@
         }
         if (state.srcForHire) {
           tasks.push(fetchRedditCommunity('forhire', null));
-          tasks.push(fetchRedditCommunity('freelance_forhire', null));
         }
         // Multi-platform live sources (Freelancer.com + Hacker News Startups + Web/Remotive)
         tasks.push(fetchFreelancerProjects('video editing reels youtube', 'Video Editing'));
@@ -1471,7 +1494,21 @@
         tasks.push(fetchHackerNewsClients());
         // Remotive full-time/part-time job board removed so only direct Editing & Web Design project clients appear
 
-        const settled = await Promise.all(tasks);
+        let settled = [];
+        try {
+          const allTask = Promise.allSettled(tasks.map((p) => Promise.race([
+            p,
+            new Promise((resolve) => setTimeout(() => resolve({ error: true, items: [] }), 11000))
+          ])));
+          const rawSettled = await allTask;
+          settled = rawSettled.map((x) => (x && x.status === 'fulfilled' && x.value ? x.value : { error: true, items: [] }));
+        } catch (e) {
+          settled = [];
+        } finally {
+          state.isFetching = false;
+          btnText.textContent = 'Find Live Clients';
+          if (radarIcon) radarIcon.classList.remove('spin-anim');
+        }
         const fetched = [];
         let anySuccess = false;
 
@@ -1565,6 +1602,13 @@
           showToast('Auto-Scan paused');
         }
       }
+
+      // Refresh relative timestamps (e.g. 5m ago -> 6m ago) every minute without blocking scan
+      const miraLiveClockTimer = setInterval(() => {
+        if (document.visibilityState === 'visible' && !state.isFetching && state.activeTab === 'leads') {
+          renderLeads();
+        }
+      }, 60 * 1000);
 
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && state.botActive && state.autoScanRunning && !state.isFetching) {
@@ -1718,7 +1762,7 @@
                     sourceBadge +
                     (c.paymentVerified ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold">Payment Verified ✓</span>' : '') +
                     '<span>•</span>' +
-                    '<span>' + escapeHtml(c.updatedAt) + '</span>' +
+                    '<span>' + escapeHtml(c.postedAtTs ? formatAgoFromDate(c.postedAtTs) : c.updatedAt) + '</span>' +
                   '</div>' +
                 '</div>' +
                 '<button data-action="chat" data-id="' + c.id + '" class="lead-act px-2.5 py-1 rounded-lg bg-[#19E69B]/12 border border-[#19E69B]/45 text-[#19E69B] text-[10px] font-bold whitespace-nowrap">' +
