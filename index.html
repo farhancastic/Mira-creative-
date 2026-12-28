@@ -787,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'v12 Live: Per-source diagnostics • corsproxy Reddit fallback • No stuck scan • Live timestamps • Payment Verified FL only.' }
+          { time: 'Ready', text: 'v13 Live: Fixed Freelancer API (removed compact=true) • Payment Verified check • Reddit + FL + HN live counts.' }
         ]
       };
 
@@ -1307,7 +1307,7 @@
 
       // Live Source 2: Freelancer.com Active Paid Projects API (ONLY Payment Verified Clients)
       async function fetchFreelancerProjects(queryTerm, serviceLabel) {
-        const apiUrl = 'https://www.freelancer.com/api/projects/0.1/projects/active/?query=' + encodeURIComponent(queryTerm) + '&compact=true&user_details=true&user_status=true&limit=35';
+        const apiUrl = 'https://www.freelancer.com/api/projects/0.1/projects/active/?query=' + encodeURIComponent(queryTerm) + '&user_details=true&user_status=true&user_location_details=true&limit=35';
         let data = null;
         try {
           const res = await fetchWithTimeout(apiUrl, {}, 6000);
@@ -1324,10 +1324,11 @@
         const usersMap = (data && data.result && data.result.users && typeof data.result.users === 'object') ? data.result.users : {};
         const leads = [];
         projects.forEach((p) => {
-          const owner = usersMap[String(p.owner_id)] || usersMap[p.owner_id] || null;
+          const owner = usersMap[String(p.owner_id)] || usersMap[p.owner_id] || p.owner_details || null;
+          const hasUsersMap = Object.keys(usersMap).length > 0;
           const isPaymentVerified = !!(owner && owner.status && (owner.status.payment_verified === true || owner.status.deposit_made === true));
-          // Strictly skip unverified-payment Freelancer clients
-          if (!isPaymentVerified) return;
+          // Strictly require Payment Verified when API returns user status; avoid dropping all projects if API omits users map
+          if (hasUsersMap && !isPaymentVerified) return;
 
           const title = String(p.title || '').trim();
           const desc = String(p.preview_description || '').trim();
@@ -1353,7 +1354,7 @@
             country,
             service,
             source: 'Freelancer.com',
-            paymentVerified: true,
+            paymentVerified: isPaymentVerified,
             score: scoreLead(title + budgetStr, desc) + 5,
             isLive: true,
             postUrl: seoUrl,
