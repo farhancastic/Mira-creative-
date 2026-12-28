@@ -787,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'Min ₹2,000+ projects only • Zero editors / remote full-time jobs • All old leads kept safe.' }
+          { time: 'Ready', text: 'v10 Live: Min ₹2,000+ & Payment Verified Freelancer clients only • All old leads kept safe.' }
         ]
       };
 
@@ -807,6 +807,7 @@
                 if (BLOCK_REGEX.test(String(c.requirement || ''))) return false;
                 if (JOB_SEEKER_REGEX.test(String(c.requirement || ''))) return false;
                 if (isBudgetTextBelowMin(String(c.requirement || ''))) return false;
+                if (String(c.id || '').startsWith('fl-') && c.paymentVerified !== true) return false;
                 return true;
               });
               cleaned.forEach((c) => {
@@ -1283,9 +1284,9 @@
         return { error: true, items: [] };
       }
 
-      // Live Source 2: Freelancer.com Active Paid Projects API (Video Editing & Website Design)
+      // Live Source 2: Freelancer.com Active Paid Projects API (ONLY Payment Verified Clients)
       async function fetchFreelancerProjects(queryTerm, serviceLabel) {
-        const apiUrl = 'https://www.freelancer.com/api/projects/0.1/projects/active/?query=' + encodeURIComponent(queryTerm) + '&compact=true&limit=18';
+        const apiUrl = 'https://www.freelancer.com/api/projects/0.1/projects/active/?query=' + encodeURIComponent(queryTerm) + '&compact=true&user_details=true&user_status=true&limit=35';
         let data = null;
         try {
           const res = await fetch(apiUrl);
@@ -1299,8 +1300,14 @@
         }
         const projects = (data && data.result && Array.isArray(data.result.projects)) ? data.result.projects : null;
         if (!projects) return { error: true, items: [] };
+        const usersMap = (data && data.result && data.result.users && typeof data.result.users === 'object') ? data.result.users : {};
         const leads = [];
         projects.forEach((p) => {
+          const owner = usersMap[String(p.owner_id)] || usersMap[p.owner_id] || null;
+          const isPaymentVerified = !!(owner && owner.status && (owner.status.payment_verified === true || owner.status.deposit_made === true));
+          // Strictly skip unverified-payment Freelancer clients
+          if (!isPaymentVerified) return;
+
           const title = String(p.title || '').trim();
           const desc = String(p.preview_description || '').trim();
           if (!title || BLOCK_REGEX.test(title + ' ' + desc)) return;
@@ -1315,8 +1322,9 @@
           if (!budgetMin && budgetMax > 0 && isBudgetBelowMin(budgetMax, currCode)) return;
           const budgetStr = budgetMax ? (' (' + curr + budgetMin + '-' + curr + budgetMax + ')') : '';
           const seoUrl = p.seo_url ? ('https://www.freelancer.com/projects/' + p.seo_url) : 'https://www.freelancer.com/jobs/';
-          const clientName = 'FL_Client_' + String(p.owner_id || p.id || '').slice(-5);
-          const country = detectCountry(title + ' ' + desc + ' ' + ((p.currency && p.currency.code) || ''));
+          const clientName = (owner && owner.username) ? ('@' + owner.username) : ('FL_Client_' + String(p.owner_id || p.id || '').slice(-5));
+          const ownerCountry = (owner && owner.location && owner.location.country && owner.location.country.name) ? owner.location.country.name : '';
+          const country = detectCountry(ownerCountry + ' ' + title + ' ' + desc + ' ' + currCode);
           const pitch = buildCustomPitch(clientName, service, title, false);
           leads.push({
             id: 'fl-' + String(p.id),
@@ -1324,7 +1332,8 @@
             country,
             service,
             source: 'Freelancer.com',
-            score: scoreLead(title + budgetStr, desc),
+            paymentVerified: true,
+            score: scoreLead(title + budgetStr, desc) + 5,
             isLive: true,
             postUrl: seoUrl,
             dmUrl: seoUrl,
@@ -1707,6 +1716,7 @@
                     statusBadge +
                     workBadge +
                     sourceBadge +
+                    (c.paymentVerified ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold">Payment Verified ✓</span>' : '') +
                     '<span>•</span>' +
                     '<span>' + escapeHtml(c.updatedAt) + '</span>' +
                   '</div>' +
