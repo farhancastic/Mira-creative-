@@ -132,12 +132,6 @@
       animation: spin 1s linear infinite;
     }
   </style>
-  <meta name="theme-color" content="#070A11" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
 </head>
 <body class="min-h-screen flex justify-center">
   <!-- Mobile-First Compact App Shell -->
@@ -1117,6 +1111,55 @@
         try { localStorage.setItem(LAST_SCAN_KEY, String(ts)); } catch (e) {}
       }
 
+      const DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyQjfCJAiHfjELqAOmWPEKcZoyVcik8kZdajrrn7vdYC6nF76NIocOrjF-qvlM-Jvk/exec';
+      const DRIVE_SYNCED_KEY = 'mira_creative_drive_synced_ids';
+
+      function getDriveSyncedIds() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(DRIVE_SYNCED_KEY) || '[]');
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+      function saveDriveSyncedIds(set) {
+        try {
+          const arr = Array.from(set).slice(-1500);
+          localStorage.setItem(DRIVE_SYNCED_KEY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+      async function syncLeadsToDrive(leads) {
+        if (!DRIVE_WEBHOOK_URL || !Array.isArray(leads) || leads.length === 0) return 0;
+        const synced = getDriveSyncedIds();
+        const fresh = leads.filter((l) => l && l.id && !synced.has(l.id));
+        if (fresh.length === 0) return 0;
+        const payload = {
+          leads: fresh.map((c) => ({
+            username: String(c.name || '').trim(),
+            country: String(c.country || 'Global').trim(),
+            service: String(c.service || 'Video Editing').trim(),
+            title: String(c.requirement || '').trim(),
+            url: String(c.postUrl || '').trim(),
+            dmLink: String(c.dmUrl || c.postUrl || '').trim(),
+            status: c.stage === 'Connected' ? 'Connected' : (c.stage === 'Pitched' ? 'Messaged' : 'Not Messaged'),
+            notes: 'Source: ' + String(c.source || 'Live App') + ' (Auto-synced from MIRA Creative app)'
+          }))
+        };
+        try {
+          await fetch(DRIVE_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          fresh.forEach((l) => synced.add(l.id));
+          saveDriveSyncedIds(synced);
+          return fresh.length;
+        } catch (e) {
+          return 0;
+        }
+      }
+
       async function fetchRedditJson(url) {
         try {
           const res = await fetch(url);
@@ -1398,6 +1441,7 @@
         );
         let addedCount = 0;
         let firstNewId = null;
+        const newlyAdded = [];
 
         fetched.sort((a, b) => b.score - a.score).forEach((lead) => {
           const fp = String(lead.name || '').toLowerCase() + '|' + String(lead.requirement || '').toLowerCase().slice(0, 48);
@@ -1406,6 +1450,7 @@
             existingIds.add(lead.id);
             existingFingerprints.add(fp);
             addedCount += 1;
+            newlyAdded.push(lead);
             if (!firstNewId) firstNewId = lead.id;
           }
         });
@@ -1416,18 +1461,27 @@
         if (radarIcon) radarIcon.classList.remove('spin-anim');
 
         if (addedCount > 0) {
-          state.logs.unshift({
-            time: 'Just now',
-            text: 'Added ' + addedCount + ' new hiring clients (old clients kept safe). Next auto-scan in 5m.'
-          });
           saveClients();
           playChime();
           renderAll(firstNewId);
-          showToast('+' + addedCount + ' new clients added!');
+          syncLeadsToDrive(newlyAdded).then((syncedCount) => {
+            const msg = syncedCount > 0
+              ? 'Added ' + addedCount + ' new hiring clients & synced ' + syncedCount + ' to Google Drive. Next auto-scan in 5m.'
+              : 'Added ' + addedCount + ' new hiring clients (old clients kept safe). Next auto-scan in 5m.';
+            state.logs.unshift({ time: 'Just now', text: msg });
+            renderLogs();
+            showToast(syncedCount > 0 ? '+' + addedCount + ' clients • Drive synced!' : '+' + addedCount + ' new clients added!');
+          });
         } else if (anySuccess) {
-          state.logs.unshift({ time: 'Just now', text: 'Scan complete — all current hiring clients are already saved. Next auto-scan in 5m.' });
-          renderLogs();
-          showToast('Up to date • Next auto-scan in 5m');
+          const unsyncedLive = state.clients.filter((c) => c && c.isLive && c.id);
+          syncLeadsToDrive(unsyncedLive).then((syncedCount) => {
+            const msg = syncedCount > 0
+              ? 'Scan complete — synced ' + syncedCount + ' existing leads to Google Drive. Next auto-scan in 5m.'
+              : 'Scan complete — all current hiring clients are already saved. Next auto-scan in 5m.';
+            state.logs.unshift({ time: 'Just now', text: msg });
+            renderLogs();
+            showToast(syncedCount > 0 ? 'Synced ' + syncedCount + ' leads to Drive!' : 'Up to date • Next auto-scan in 5m');
+          });
         } else {
           noticeBox.textContent =
             'Reddit live feed is temporarily blocked on this network. Turn on a quick VPN or tap "Find Live Clients" again in 30s.';
@@ -2147,13 +2201,6 @@
       toggleAutoScan();
       });
     })();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
   </script>
 </body>
 </html>
