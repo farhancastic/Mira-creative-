@@ -787,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'v15 Live: Skips Preferred-Only FL locks • Check Verified badge • Expanded Vid/Web queries • All old leads safe.' }
+          { time: 'Ready', text: 'v16 Live: Permanent Del blocklist (deleted leads never return) • Strict Payment Verified FL only • Reddit + HN active.' }
         ]
       };
 
@@ -1141,6 +1141,29 @@
 
       const AUTO_SCAN_INTERVAL_MS = 5 * 60 * 1000; // Every 5 minutes
       const LAST_SCAN_KEY = 'mira_creative_last_scan_ts';
+      const DELETED_IDS_KEY = 'mira_creative_deleted_ids_v1';
+      const DELETED_FP_KEY = 'mira_creative_deleted_fps_v1';
+
+      function getDeletedSet(key) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(key) || '[]');
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+      function rememberDeletedLead(lead) {
+        if (!lead) return;
+        try {
+          const ids = getDeletedSet(DELETED_IDS_KEY);
+          if (lead.id) ids.add(String(lead.id));
+          localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(Array.from(ids).slice(-2000)));
+          const fps = getDeletedSet(DELETED_FP_KEY);
+          const fp = String(lead.name || '').toLowerCase() + '|' + String(lead.requirement || '').toLowerCase().slice(0, 48);
+          if (fp !== '|') fps.add(fp);
+          localStorage.setItem(DELETED_FP_KEY, JSON.stringify(Array.from(fps).slice(-2000)));
+        } catch (e) {}
+      }
 
       function getLastScanTs() {
         try { return Number(localStorage.getItem(LAST_SCAN_KEY) || '0') || 0; } catch (e) { return 0; }
@@ -1327,8 +1350,8 @@
           const owner = usersMap[String(p.owner_id)] || usersMap[p.owner_id] || p.owner_details || null;
           const hasUsersMap = Object.keys(usersMap).length > 0;
           const isPaymentVerified = !!(owner && owner.status && (owner.status.payment_verified === true || owner.status.deposit_made === true));
-          // Strictly require Payment Verified when API returns user status; avoid dropping all projects if API omits users map
-          if (hasUsersMap && !isPaymentVerified) return;
+          // STRICT: Only include Freelancer projects confirmed as Payment Verified or Deposit Made
+          if (!isPaymentVerified) return;
 
           // Skip Preferred Freelancer Only / Assisted-locked projects that new accounts cannot bid on
           if (p.upgrades && (p.upgrades.pf_only === true || p.upgrades.assisted === true)) return;
@@ -1558,8 +1581,11 @@
         let firstNewId = null;
         const newlyAdded = [];
 
+        const deletedIds = getDeletedSet(DELETED_IDS_KEY);
+        const deletedFps = getDeletedSet(DELETED_FP_KEY);
         fetched.sort((a, b) => b.score - a.score).forEach((lead) => {
           const fp = String(lead.name || '').toLowerCase() + '|' + String(lead.requirement || '').toLowerCase().slice(0, 48);
+          if (deletedIds.has(String(lead.id)) || deletedFps.has(fp)) return;
           if (!existingIds.has(lead.id) && !existingFingerprints.has(fp)) {
             state.clients.unshift(lead);
             existingIds.add(lead.id);
@@ -1787,7 +1813,7 @@
                     statusBadge +
                     workBadge +
                     sourceBadge +
-                    (c.paymentVerified ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold">Payment Verified ✓</span>' : (/freelancer/i.test(rawSrc) ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[9px] font-bold">Check Verified</span>' : '')) +
+                    (c.paymentVerified ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold">Payment Verified ✓</span>' : '') +
                     '<span>•</span>' +
                     '<span>' + escapeHtml(c.postedAtTs ? formatAgoFromDate(c.postedAtTs) : c.updatedAt) + '</span>' +
                   '</div>' +
@@ -2194,9 +2220,10 @@
           openChatModal(id);
         } else if (action === 'delete') {
           const removed = state.clients.splice(idx, 1)[0];
+          rememberDeletedLead(removed);
           saveClients();
           renderAll();
-          showToast('Removed ' + removed.name);
+          showToast('Permanently removed ' + removed.name);
         }
       });
 
