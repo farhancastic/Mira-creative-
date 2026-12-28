@@ -301,6 +301,36 @@
           </button>
         </div>
 
+        <!-- 1-TAP SOCIAL & WEB LIVE HUNT (Instagram, Telegram, X, LinkedIn, Chrome Web) -->
+        <div class="obsidian-card p-2.5">
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="text-[10px] font-bold text-slate-300">Social &amp; Web Live Hunt (24h–7d)</span>
+            <span class="text-[9px] text-[#19E69B] font-semibold">1-Tap Chrome Search ↗</span>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <a href="https://www.google.com/search?q=site%3Ainstagram.com+(%22looking+for+a+video+editor%22+OR+%22need+a+video+editor%22+OR+%22looking+for+a+website+designer%22)&amp;tbs=qdr%3Aw" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-pink-400/35 text-pink-300 whitespace-nowrap hover:bg-pink-500/15">
+              Instagram ↗
+            </a>
+            <a href="https://www.google.com/search?q=site%3At.me+(%22hiring+video+editor%22+OR+%22looking+for+video+editor%22+OR+%22need+website+designer%22)&amp;tbs=qdr%3Aw" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-sky-400/35 text-sky-300 whitespace-nowrap hover:bg-sky-500/15">
+              Telegram ↗
+            </a>
+            <a href="https://www.google.com/search?q=site%3Ax.com+(%22looking+for+a+video+editor%22+OR+%22need+a+video+editor%22+OR+%22need+a+shopify+designer%22)&amp;tbs=qdr%3Aw" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-slate-400/35 text-slate-200 whitespace-nowrap hover:bg-white/10">
+              X / Twitter ↗
+            </a>
+            <a href="https://www.google.com/search?q=site%3Alinkedin.com%2Fposts+(%22looking+for+a+freelance+video+editor%22+OR+%22need+a+website+designer%22)&amp;tbs=qdr%3Aw" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-blue-400/35 text-blue-300 whitespace-nowrap hover:bg-blue-500/15">
+              LinkedIn ↗
+            </a>
+            <a href="https://www.google.com/search?q=(%22looking+for+a+video+editor%22+OR+%22hiring+website+designer%22)+-%22for+hire%22+-%22unpaid%22&amp;tbs=qdr%3Ad" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-[#19E69B]/40 text-[#19E69B] whitespace-nowrap hover:bg-[#19E69B]/15">
+              Chrome Web ↗
+            </a>
+          </div>
+        </div>
+
         <!-- LIVE CLIENTS LIST -->
         <div class="obsidian-card p-3.5">
           <div class="flex items-center justify-between mb-3">
@@ -309,7 +339,7 @@
                 <span class="w-2 h-2 rounded-full bg-[#19E69B]"></span>
                 <span>Editing &amp; Web Design Clients</span>
               </h3>
-              <p id="leadsFilterLabel" class="text-[10px] text-slate-400 mt-0.5">Direct Reddit project clients (no job boards)</p>
+              <p id="leadsFilterLabel" class="text-[10px] text-slate-400 mt-0.5">Reddit • Freelancer • HN Startups • Web</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnClearFilters" type="button" class="hidden text-[10px] font-semibold text-[#F2B94B] px-2 py-1 rounded-lg bg-[#F2B94B]/10 border border-[#F2B94B]/30">
@@ -580,6 +610,20 @@
         </div>
 
         <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Platform / Source</label>
+          <select id="inputLeadSource" class="w-full px-2.5 py-2 rounded-xl bg-[#090D16] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]">
+            <option value="Instagram">Instagram</option>
+            <option value="Telegram">Telegram</option>
+            <option value="X / Twitter">X / Twitter</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Chrome Web">Chrome Web</option>
+            <option value="Reddit">Reddit</option>
+            <option value="Freelancer.com">Freelancer.com</option>
+            <option value="WhatsApp / Direct">WhatsApp / Direct</option>
+          </select>
+        </div>
+
+        <div>
           <label class="block text-[11px] text-slate-400 mb-1">Email or Profile Link</label>
           <input id="inputLeadContact" type="text" required placeholder="e.g. client@brand.com"
             class="w-full px-3 py-2 rounded-xl bg-[#090D16] border border-white/10 text-xs text-white focus:outline-none focus:border-[#19E69B]" />
@@ -650,7 +694,7 @@
       // STRICT PROJECT CLIENT FILTERS: ONLY VIDEO EDITING & WEBSITE DESIGN (ZERO FULL-TIME OFFICE JOBS)
       const VIDEO_REGEX = /\b(video\s?edit(or|ing)?|reels?|shorts?|tiktok\s?edit|youtube\s?edit(or|ing)?|premiere|capcut|after\s?effects|davinci|motion\s?graphics|short[\s-]?form\s?video|clip\s?editor)\b/i;
       const WEB_REGEX = /\b(web(site)?\s?design(er|ing)?|landing\s?page|shopify|wordpress|webflow|framer|wix|squarespace|ui\s?\/?\s?ux|figma|redesign\s?(my\s?|our\s?)?web(site)?|e[\s-]?commerce\s?(site|store|web))\b/i;
-      const BLOCK_REGEX = /\b(office\s?assistant|customer\s?support|customer\s?service|inside\s?sales|call\s?center|full[\s-]?time\s?employee|account\s?executive|recruiter|hr\s?manager|nurse|medical|bookkeeper|accountant|data\s?entry|no\s?budget|unpaid|volunteer|for\s?free|doing\s?free\s?work)\b|\(free\)|\[free\]/i;
+      const BLOCK_REGEX = /\b(office\s?assistant|customer\s?support|customer\s?service|inside\s?sales|call\s?center|full[\s-]?time\s?employee|account\s?executive|recruiter|hr\s?manager|nurse|medical|bookkeeper|accountant|data\s?entry|full[\s-]?stack|software\s?engineer|backend\s?dev(eloper)?|frontend\s?engineer|devops|qa\s?engineer|data\s?scientist|cybersecurity|machine\s?learning|product\s?manager|no\s?budget|unpaid|volunteer|for\s?free|doing\s?free\s?work)\b|\(free\)|\[free\]/i;
       const JOB_SEEKER_REGEX = /\[for\s?hire\]|\(for\s?hire\)|\bfor\s?hire\b|\bhire\s?me\b|\bmy\s?(portfolio|showreel|reel)\b|\b(finding|looking\s?for|searching\s?for|seeking|need(ing)?|want(ing)?)\s+(an?\s+)?((video\s?)?edit(ing|or)?|web(\s?design)?|design(ing)?|freelance|remote|paid)?\s*(jobs?|work|gigs?|clients?|projects?|opportunities?|roles?|positions?)\b|\b(available|open)\s+(for|to)\s+(hire|work|editing|design|projects?|clients?|commissions?)\b|\boffering\s+(my\s+)?(video\s?editing|editing|web\s?design|design|services)\b|\bi('?m|\s+am)\s+(an?\s+)?(freelance\s+|professional\s+|experienced\s+|skilled\s+)?(video\s?editor|editor|web\s?designer|website\s?designer|graphic\s?designer|designer|developer)\b|\bi\s+(can|will)\s+(edit|design|build|redesign)\s+(your|for\s+you)\b|\b(editor|designer)\s+(here|available|looking\s?for\s?(work|clients?|jobs?))\b|\b(dm|message)\s+me\s+(for|if\s+you\s+need)\s+(edits?|editing|design|rates|portfolio|work)\b|\bdoing\s+(cheap|free|video)?\s*edits?\b/i;
       const HIRING_CLIENT_REGEX = /\[hiring\]|\(hiring\)|\bhiring\b|\b(looking\s?for|looking\s?to\s?hire|in\s?need\s?of|searching\s?for|seeking|need|want|wanted)\s+(an?\s+)?((good|great|skilled|experienced|reliable|affordable|long[\s-]?term|short[\s-]?form|youtube|tiktok|reels?|ig|instagram|video|web|website|shopify|wordpress|webflow|landing\s?page)\s+){0,3}(video\s?editor|editor|web\s?designer|website\s?designer|designer|freelancer|agency|studio)\b|\b(need|want|looking\s?for)\s+(someone|help)\s+(to\s+)?(edit|design|build|make|create|redesign)\b|\bneed\s+(my|our|a|an)\s+(?:\w+\s+){0,2}(video|videos|reel|reels|short|shorts|youtube|website|site|landing\s?page|shopify|store)\s+(edited|designed|built|redesigned|made)\b|\bpaid\s+(gig|project|edit|editing|work)\b/i;
 
@@ -1004,15 +1048,20 @@
         );
       }
 
+      const EXPLICIT_HIRING_TAG_REGEX = /\[hiring\]|\(hiring\)|^\s*hiring\b/i;
+      const BODY_SELF_PROMO_REGEX = /\[for\s?hire\]|\(for\s?hire\)|\bhire\s?me\b|\bmy\s?(portfolio|showreel)\b|\b(available|open)\s+(for|to)\s+(hire|commissions?)\b|\boffering\s+(my\s+)?(video\s?editing|editing|web\s?design|design|services)\b|\bi('?m|\s+am)\s+(an?\s+)?(freelance\s+|professional\s+|experienced\s+|skilled\s+)?(video\s?editor|editor|web\s?designer|website\s?designer|graphic\s?designer)\b|\b(dm|message)\s+me\s+(for|if\s+you\s+need)\s+(edits?|editing|design|rates|portfolio)\b/i;
+
       function parseRedditPostToLead(sub, raw, defaultNiche) {
         const title = raw.title || '';
         const body = raw.body || '';
         const author = String(raw.author || '').replace(/^\/?u\//i, '').trim();
         if (!author || author === '[deleted]' || author === 'AutoModerator') return null;
 
-        // Strictly block job-seekers / freelancers advertising themselves (in title OR body)
+        // Strictly block job-seekers / freelancers advertising themselves
         const fullText = title + ' ' + body;
-        if (JOB_SEEKER_REGEX.test(title) || JOB_SEEKER_REGEX.test(fullText)) return null;
+        if (JOB_SEEKER_REGEX.test(title)) return null;
+        if (!EXPLICIT_HIRING_TAG_REGEX.test(title) && JOB_SEEKER_REGEX.test(fullText)) return null;
+        if (BODY_SELF_PROMO_REGEX.test(body)) return null;
 
         // Strictly require genuine client hiring intent across ALL subreddits
         const hasHiringIntent = HIRING_CLIENT_REGEX.test(title) || HIRING_CLIENT_REGEX.test(fullText);
@@ -1050,16 +1099,81 @@
         };
       }
 
-      // Uses CORS-friendly RSS2JSON first (works reliably on mobile browsers), with direct Reddit JSON fallback
-      async function fetchRedditCommunity(sub, defaultNiche) {
-        const rssUrl = 'https://www.reddit.com/r/' + sub + '/new/.rss';
+      const AUTO_SCAN_INTERVAL_MS = 5 * 60 * 1000; // Every 5 minutes
+      const LAST_SCAN_KEY = 'mira_creative_last_scan_ts';
+
+      function getLastScanTs() {
+        try { return Number(localStorage.getItem(LAST_SCAN_KEY) || '0') || 0; } catch (e) { return 0; }
+      }
+      function setLastScanTs(ts) {
+        try { localStorage.setItem(LAST_SCAN_KEY, String(ts)); } catch (e) {}
+      }
+
+      async function fetchRedditJson(url) {
         try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.data && Array.isArray(data.data.children)) return data.data.children;
+          }
+        } catch (e) {}
+        try {
+          const proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+          const res = await fetch(proxy);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.data && Array.isArray(data.data.children)) return data.data.children;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      // Fetches BOTH hiring-filtered Reddit search (40 posts) AND newest posts (40 posts), with CORS proxy + RSS fallback
+      async function fetchRedditCommunity(sub, defaultNiche) {
+        const leads = [];
+        const seen = new Set();
+        let ok = false;
+
+        const addChildren = (children) => {
+          if (!Array.isArray(children)) return;
+          ok = true;
+          children.forEach((item) => {
+            const p = item && item.data ? item.data : {};
+            const lead = parseRedditPostToLead(sub, {
+              id: p.id,
+              title: p.title || '',
+              body: p.selftext || '',
+              author: p.author || '',
+              postUrl: 'https://www.reddit.com' + (p.permalink || ''),
+              date: p.created_utc
+            }, defaultNiche);
+            if (lead && !seen.has(lead.id)) {
+              seen.add(lead.id);
+              leads.push(lead);
+            }
+          });
+        };
+
+        const searchUrl = 'https://www.reddit.com/r/' + sub + '/search.json?q=hiring+OR+%22looking+for%22+OR+%22need+an+editor%22+OR+%22need+a+website%22&restrict_sr=1&sort=new&t=week&limit=40&raw_json=1';
+        const newUrl = 'https://www.reddit.com/r/' + sub + '/new.json?limit=40&raw_json=1';
+
+        const [searchChildren, newChildren] = await Promise.all([
+          fetchRedditJson(searchUrl),
+          fetchRedditJson(newUrl)
+        ]);
+        addChildren(searchChildren);
+        addChildren(newChildren);
+
+        if (ok) return { error: false, items: leads };
+
+        // Final fallback: RSS2JSON
+        try {
+          const rssUrl = 'https://www.reddit.com/r/' + sub + '/new/.rss';
           const proxyUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
           const res = await fetch(proxyUrl);
           if (res.ok) {
             const data = await res.json();
             if (data && data.status === 'ok' && Array.isArray(data.items)) {
-              const leads = [];
               data.items.forEach((it) => {
                 const lead = parseRedditPostToLead(sub, {
                   id: it.guid || it.link,
@@ -1069,36 +1183,154 @@
                   postUrl: it.link || '',
                   date: it.pubDate
                 }, defaultNiche);
-                if (lead) leads.push(lead);
+                if (lead && !seen.has(lead.id)) {
+                  seen.add(lead.id);
+                  leads.push(lead);
+                }
               });
               return { error: false, items: leads };
             }
           }
         } catch (e) {}
 
-        // Fallback: direct Reddit JSON
+        return { error: true, items: [] };
+      }
+
+      // Live Source 2: Freelancer.com Active Paid Projects API (Video Editing & Website Design)
+      async function fetchFreelancerProjects(queryTerm, serviceLabel) {
+        const apiUrl = 'https://www.freelancer.com/api/projects/0.1/projects/active/?query=' + encodeURIComponent(queryTerm) + '&compact=true&limit=18';
+        let data = null;
         try {
-          const res = await fetch('https://www.reddit.com/r/' + sub + '/new.json?limit=25', {
-            headers: { Accept: 'application/json' }
+          const res = await fetch(apiUrl);
+          if (res.ok) data = await res.json();
+        } catch (e) {}
+        if (!data) {
+          try {
+            const res = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(apiUrl));
+            if (res.ok) data = await res.json();
+          } catch (e) {}
+        }
+        const projects = (data && data.result && Array.isArray(data.result.projects)) ? data.result.projects : null;
+        if (!projects) return { error: true, items: [] };
+        const leads = [];
+        projects.forEach((p) => {
+          const title = String(p.title || '').trim();
+          const desc = String(p.preview_description || '').trim();
+          if (!title || BLOCK_REGEX.test(title + ' ' + desc)) return;
+          const service = classifyStrictNiche(title, '', null);
+          if (!service) return;
+          const budgetMin = p.budget && p.budget.minimum ? p.budget.minimum : '';
+          const budgetMax = p.budget && p.budget.maximum ? p.budget.maximum : '';
+          const curr = (p.currency && p.currency.sign) ? p.currency.sign : '$';
+          const budgetStr = budgetMax ? (' (' + curr + budgetMin + '-' + curr + budgetMax + ')') : '';
+          const seoUrl = p.seo_url ? ('https://www.freelancer.com/projects/' + p.seo_url) : 'https://www.freelancer.com/jobs/';
+          const clientName = 'FL_Client_' + String(p.owner_id || p.id || '').slice(-5);
+          const country = detectCountry(title + ' ' + desc + ' ' + ((p.currency && p.currency.code) || ''));
+          const pitch = buildCustomPitch(clientName, service, title, false);
+          leads.push({
+            id: 'fl-' + String(p.id),
+            name: clientName,
+            country,
+            service,
+            source: 'Freelancer.com',
+            score: scoreLead(title + budgetStr, desc),
+            isLive: true,
+            postUrl: seoUrl,
+            dmUrl: seoUrl,
+            contact: 'freelancer.com',
+            stage: 'Ready to Pitch',
+            updatedAt: formatAgoFromDate(p.time_submitted),
+            requirement: (title + budgetStr).slice(0, 145),
+            messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+        });
+        return { error: false, items: leads };
+      }
+
+      // Live Source 3: Hacker News / YC Startup Founders (Algolia CORS-Open Live API)
+      async function fetchHackerNewsClients() {
+        try {
+          const url = 'https://hn.algolia.com/api/v1/search_by_date?query=%22video+editor%22+OR+%22website+designer%22+OR+%22shopify+designer%22&tags=(story,comment)&hitsPerPage=25';
+          const res = await fetch(url);
+          if (!res.ok) return { error: true, items: [] };
           const data = await res.json();
-          const posts = (data && data.data && data.data.children) || [];
+          const hits = Array.isArray(data.hits) ? data.hits : [];
           const leads = [];
-          posts.forEach((item) => {
-            const p = item.data || {};
-            const lead = parseRedditPostToLead(sub, {
-              id: p.id,
-              title: p.title || '',
-              body: p.selftext || '',
-              author: p.author || '',
-              postUrl: 'https://www.reddit.com' + (p.permalink || ''),
-              date: p.created_utc
-            }, defaultNiche);
-            if (lead) leads.push(lead);
+          hits.forEach((h) => {
+            const title = String(h.title || h.story_title || '').trim();
+            const body = stripHtml(h.comment_text || h.story_text || '');
+            const author = String(h.author || '').trim();
+            if (!author || (!title && !body)) return;
+            const full = title + ' ' + body;
+            if (JOB_SEEKER_REGEX.test(title) || BODY_SELF_PROMO_REGEX.test(body) || BLOCK_REGEX.test(full)) return;
+            if (!HIRING_CLIENT_REGEX.test(full)) return;
+            const service = classifyStrictNiche(title, body, null);
+            if (!service) return;
+            const postUrl = 'https://news.ycombinator.com/item?id=' + h.objectID;
+            const reqText = (title || body).slice(0, 145);
+            const pitch = buildCustomPitch(author, service, reqText, false);
+            leads.push({
+              id: 'hn-' + String(h.objectID),
+              name: author,
+              country: detectCountry(full),
+              service,
+              source: 'HN Startups',
+              score: scoreLead(title, body),
+              isLive: true,
+              postUrl,
+              dmUrl: postUrl,
+              contact: 'HN: ' + author,
+              stage: 'Ready to Pitch',
+              updatedAt: formatAgoFromDate(h.created_at_i),
+              requirement: reqText,
+              messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
+            });
           });
           return { error: false, items: leads };
-        } catch (err) {
+        } catch (e) {
+          return { error: true, items: [] };
+        }
+      }
+
+      // Live Source 4: Remotive Public Remote Creative Projects API (CORS-Open)
+      async function fetchRemotiveClients(queryTerm, serviceLabel) {
+        try {
+          const url = 'https://remotive.com/api/remote-jobs?search=' + encodeURIComponent(queryTerm) + '&limit=12';
+          const res = await fetch(url);
+          if (!res.ok) return { error: true, items: [] };
+          const data = await res.json();
+          const jobs = Array.isArray(data.jobs) ? data.jobs : [];
+          const leads = [];
+          jobs.forEach((j) => {
+            const title = String(j.title || '').trim();
+            const company = String(j.company_name || 'Client').trim();
+            const desc = stripHtml(j.description || '').slice(0, 500);
+            if (!title || BLOCK_REGEX.test(title + ' ' + desc)) return;
+            const service = classifyStrictNiche(title, desc, serviceLabel);
+            if (!service) return;
+            const postUrl = j.url || 'https://remotive.com/';
+            const country = detectCountry(String(j.candidate_required_location || '') + ' ' + desc);
+            const reqText = (title + ' — ' + company).slice(0, 145);
+            const pitch = buildCustomPitch(company, service, reqText, false);
+            leads.push({
+              id: 'rm-' + String(j.id),
+              name: company,
+              country,
+              service,
+              source: 'Web (Remotive)',
+              score: scoreLead(title, desc),
+              isLive: true,
+              postUrl,
+              dmUrl: postUrl,
+              contact: company,
+              stage: 'Ready to Pitch',
+              updatedAt: formatAgoFromDate(j.publication_date),
+              requirement: reqText,
+              messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
+            });
+          });
+          return { error: false, items: leads };
+        } catch (e) {
           return { error: true, items: [] };
         }
       }
@@ -1122,6 +1354,7 @@
         if (state.srcVideo) {
           tasks.push(fetchRedditCommunity('HireAnEditor', 'Video Editing'));
           tasks.push(fetchRedditCommunity('VideoEditingRequests', 'Video Editing'));
+          tasks.push(fetchRedditCommunity('CreatorServices', 'Video Editing'));
         }
         if (state.srcDesign) {
           tasks.push(fetchRedditCommunity('DesignJobs', null));
@@ -1130,6 +1363,12 @@
           tasks.push(fetchRedditCommunity('forhire', null));
           tasks.push(fetchRedditCommunity('freelance_forhire', null));
         }
+        // Multi-platform live sources (Freelancer.com + Hacker News Startups + Web/Remotive)
+        tasks.push(fetchFreelancerProjects('video editing reels youtube', 'Video Editing'));
+        tasks.push(fetchFreelancerProjects('website design shopify landing page', 'Website Design'));
+        tasks.push(fetchHackerNewsClients());
+        tasks.push(fetchRemotiveClients('video editor', 'Video Editing'));
+        tasks.push(fetchRemotiveClients('web designer', 'Website Design'));
 
         const settled = await Promise.all(tasks);
         const fetched = [];
@@ -1140,23 +1379,30 @@
           if (r.items && r.items.length) fetched.push(...r.items);
         });
 
+        // NEVER delete existing live, pitched, connected, or manual clients — only replace the 2 initial dummy samples once real leads arrive
         if (fetched.length > 0) {
-          state.clients = state.clients.filter((c) => c.isLive || c.id.startsWith('manual-'));
+          state.clients = state.clients.filter((c) => c.isLive || c.id.startsWith('manual-') || c.stage !== 'Ready to Pitch');
         }
 
         const existingIds = new Set(state.clients.map((c) => c.id));
+        const existingFingerprints = new Set(
+          state.clients.map((c) => (String(c.name || '').toLowerCase() + '|' + String(c.requirement || '').toLowerCase().slice(0, 48)))
+        );
         let addedCount = 0;
         let firstNewId = null;
 
         fetched.sort((a, b) => b.score - a.score).forEach((lead) => {
-          if (!existingIds.has(lead.id)) {
+          const fp = String(lead.name || '').toLowerCase() + '|' + String(lead.requirement || '').toLowerCase().slice(0, 48);
+          if (!existingIds.has(lead.id) && !existingFingerprints.has(fp)) {
             state.clients.unshift(lead);
             existingIds.add(lead.id);
+            existingFingerprints.add(fp);
             addedCount += 1;
             if (!firstNewId) firstNewId = lead.id;
           }
         });
 
+        setLastScanTs(Date.now());
         state.isFetching = false;
         btnText.textContent = 'Find Live Clients';
         if (radarIcon) radarIcon.classList.remove('spin-anim');
@@ -1164,19 +1410,19 @@
         if (addedCount > 0) {
           state.logs.unshift({
             time: 'Just now',
-            text: 'Found ' + addedCount + ' direct Video Editing & Website Design project clients from Reddit.'
+            text: 'Added ' + addedCount + ' new hiring clients (old clients kept safe). Next auto-scan in 5m.'
           });
           saveClients();
           playChime();
           renderAll(firstNewId);
-          showToast('Found ' + addedCount + ' live project clients!');
+          showToast('+' + addedCount + ' new clients added!');
         } else if (anySuccess) {
-          state.logs.unshift({ time: 'Just now', text: 'Scan complete — all current project clients are already in your list.' });
+          state.logs.unshift({ time: 'Just now', text: 'Scan complete — all current hiring clients are already saved. Next auto-scan in 5m.' });
           renderLogs();
-          showToast('Up to date — tap again in a few mins');
+          showToast('Up to date • Next auto-scan in 5m');
         } else {
           noticeBox.textContent =
-            'Reddit live feed is temporarily rate-limited or blocked on this network. Tap "Find Live Clients" again in 30 seconds or open in Chrome.';
+            'Reddit live feed is temporarily blocked on this network. Turn on a quick VPN or tap "Find Live Clients" again in 30s.';
           noticeBox.classList.remove('hidden');
           state.logs.unshift({ time: 'Just now', text: 'Reddit feed temporarily unavailable on current network.' });
           renderLogs();
@@ -1193,19 +1439,27 @@
           autoScanTimer = null;
         }
         if (state.autoScanRunning) {
-          label.textContent = 'Auto-Scan: ON';
+          label.textContent = 'Auto-Scan: ON (5m)';
           btn.className = 'py-2.5 px-3 rounded-xl bg-[#F2B94B]/20 border border-[#F2B94B] text-[#F2B94B] font-bold text-xs flex items-center justify-center gap-1.5 transition';
-          showToast('Auto-Scan ON (checks every 2 min)');
+          showToast('Auto-Scan ON (every 5 min)');
           fetchAllLiveLeads();
           autoScanTimer = setInterval(() => {
             if (state.botActive && state.autoScanRunning) fetchAllLiveLeads();
-          }, 120000);
+          }, AUTO_SCAN_INTERVAL_MS);
         } else {
           label.textContent = 'Auto-Scan: OFF';
           btn.className = 'py-2.5 px-3 rounded-xl bg-[#151C2E] border border-[#F2B94B]/45 text-[#F2B94B] font-bold text-xs flex items-center justify-center gap-1.5 transition';
           showToast('Auto-Scan paused');
         }
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.botActive && state.autoScanRunning && !state.isFetching) {
+          if (Date.now() - getLastScanTs() >= AUTO_SCAN_INTERVAL_MS) {
+            fetchAllLiveLeads();
+          }
+        }
+      });
 
       function switchTab(tab) {
         state.activeTab = tab;
@@ -1256,7 +1510,7 @@
         if (state.stageFilter) parts.push(state.stageFilter);
         if (state.serviceFilter !== 'All') parts.push(state.serviceFilter);
         document.getElementById('leadsFilterLabel').textContent =
-          parts.length ? 'Filtered: ' + parts.join(' • ') : 'Direct Reddit project clients (no job boards)';
+          parts.length ? 'Filtered: ' + parts.join(' • ') : 'Reddit • Freelancer • HN Startups • Web';
         document.getElementById('btnClearFilters').classList.toggle('hidden', parts.length === 0);
 
         if (list.length === 0) {
@@ -1290,6 +1544,37 @@
             ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#19E69B]/12 text-[#19E69B] border border-[#19E69B]/35">Video Editing</span>'
             : '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#38BDF8]/12 text-[#38BDF8] border border-[#38BDF8]/35">Website Design</span>';
 
+          const rawSrc = String(c.source || '');
+          const rawUrl = String(c.postUrl || '').toLowerCase();
+          let srcLabel = rawSrc || 'Chrome Web';
+          let srcClass = 'bg-violet-500/15 text-violet-300 border-violet-400/35';
+          if (/^r\//i.test(rawSrc) || rawUrl.includes('reddit.com')) {
+            srcLabel = /^r\//i.test(rawSrc) ? ('Reddit • ' + rawSrc) : 'Reddit';
+            srcClass = 'bg-orange-500/15 text-orange-300 border-orange-400/40';
+          } else if (/instagram/i.test(rawSrc) || rawUrl.includes('instagram.com')) {
+            srcLabel = 'Instagram';
+            srcClass = 'bg-pink-500/15 text-pink-300 border-pink-400/40';
+          } else if (/telegram/i.test(rawSrc) || rawUrl.includes('t.me')) {
+            srcLabel = 'Telegram';
+            srcClass = 'bg-sky-500/15 text-sky-300 border-sky-400/40';
+          } else if (/twitter|\bx\b/i.test(rawSrc) || rawUrl.includes('x.com') || rawUrl.includes('twitter.com')) {
+            srcLabel = 'X / Twitter';
+            srcClass = 'bg-slate-500/20 text-slate-200 border-slate-400/40';
+          } else if (/linkedin/i.test(rawSrc) || rawUrl.includes('linkedin.com')) {
+            srcLabel = 'LinkedIn';
+            srcClass = 'bg-blue-500/15 text-blue-300 border-blue-400/40';
+          } else if (/freelancer/i.test(rawSrc) || rawUrl.includes('freelancer.com')) {
+            srcLabel = 'Freelancer.com';
+            srcClass = 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40';
+          } else if (/hn/i.test(rawSrc) || rawUrl.includes('ycombinator.com')) {
+            srcLabel = 'HN Startups';
+            srcClass = 'bg-amber-500/15 text-amber-300 border-amber-400/40';
+          } else if (/remotive|web|chrome/i.test(rawSrc)) {
+            srcLabel = /remotive/i.test(rawSrc) ? 'Chrome Web • Remotive' : 'Chrome Web';
+            srcClass = 'bg-violet-500/15 text-violet-300 border-violet-400/40';
+          }
+          const sourceBadge = '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ' + srcClass + '">' + escapeHtml(srcLabel) + '</span>';
+
           const flash = highlightId && c.id === highlightId ? 'new-lead-flash' : '';
 
           const isSent = c.stage === 'Pitched';
@@ -1317,6 +1602,7 @@
                   '<div class="text-[10px] text-slate-400 mt-1 flex items-center gap-1.5 flex-wrap">' +
                     statusBadge +
                     workBadge +
+                    sourceBadge +
                     '<span>•</span>' +
                     '<span>' + escapeHtml(c.updatedAt) + '</span>' +
                   '</div>' +
@@ -1669,7 +1955,7 @@
           name,
           country,
           service,
-          source: 'Manual Add',
+          source: (document.getElementById('inputLeadSource') ? document.getElementById('inputLeadSource').value : 'Chrome Web'),
           realNameSet: true,
           score: 92,
           isLive: true,

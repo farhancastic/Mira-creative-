@@ -16,4 +16,3 @@ How to Turn This ZIP Into a Free Android APK (From Your Phone):
 2. Open GitHub.com -> Create a new public repository (e.g., mira-creative-app) -> Upload all 5 files (index.html, manifest.json, sw.js, icon-192.png, icon-512.png) directly into the root folder.
 3. Go to Repo Settings -> Pages -> Branch: main -> Save. Your live HTTPS URL will be ready in ~1 minute (e.g., https://<username>.github.io/mira-creative-app/).
 4. Open https://www.pwabuilder.com/ on your phone -> Paste your GitHub Pages URL -> Tap Start -> Package for Stores -> Android -> Generate Package -> Download APK & install on your phone!
- 
