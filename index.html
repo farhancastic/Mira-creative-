@@ -787,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'v14 Live: Expanded Web Design (WordPress/Elementor/Wix/Shopify/Webflow) + Video Editing live queries • Vid/Web breakdown.' }
+          { time: 'Ready', text: 'v15 Live: Skips Preferred-Only FL locks • Check Verified badge • Expanded Vid/Web queries • All old leads safe.' }
         ]
       };
 
@@ -1330,6 +1330,9 @@
           // Strictly require Payment Verified when API returns user status; avoid dropping all projects if API omits users map
           if (hasUsersMap && !isPaymentVerified) return;
 
+          // Skip Preferred Freelancer Only / Assisted-locked projects that new accounts cannot bid on
+          if (p.upgrades && (p.upgrades.pf_only === true || p.upgrades.assisted === true)) return;
+
           const title = String(p.title || '').trim();
           const desc = String(p.preview_description || '').trim();
           if (!title || BLOCK_REGEX.test(title + ' ' + desc)) return;
@@ -1784,7 +1787,7 @@
                     statusBadge +
                     workBadge +
                     sourceBadge +
-                    (c.paymentVerified ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold">Payment Verified ✓</span>' : '') +
+                    (c.paymentVerified ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold">Payment Verified ✓</span>' : (/freelancer/i.test(rawSrc) ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[9px] font-bold">Check Verified</span>' : '')) +
                     '<span>•</span>' +
                     '<span>' + escapeHtml(c.postedAtTs ? formatAgoFromDate(c.postedAtTs) : c.updatedAt) + '</span>' +
                   '</div>' +
