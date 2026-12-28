@@ -688,7 +688,48 @@
       // STRICT PROJECT CLIENT FILTERS: ONLY VIDEO EDITING & WEBSITE DESIGN (ZERO FULL-TIME OFFICE JOBS)
       const VIDEO_REGEX = /\b(video\s?edit(or|ing)?|reels?|shorts?|tiktok\s?edit|youtube\s?edit(or|ing)?|premiere|capcut|after\s?effects|davinci|motion\s?graphics|short[\s-]?form\s?video|clip\s?editor)\b/i;
       const WEB_REGEX = /\b(web(site)?\s?design(er|ing)?|landing\s?page|shopify|wordpress|webflow|framer|wix|squarespace|ui\s?\/?\s?ux|figma|redesign\s?(my\s?|our\s?)?web(site)?|e[\s-]?commerce\s?(site|store|web))\b/i;
-      const BLOCK_REGEX = /\b(full[\s-]?time|part[\s-]?time|employment|w-?2|salary\s?job|salaried|permanent\s?(role|position|job)|on[\s-]?site|hybrid\s?(role|position|job)|shift\s?(work|job)|service\s?desk|help\s?desk|it\s?support|tech\s?support|copywriter|content\s?writer|blog\s?writer|seo\s?writer|office\s?assistant|customer\s?support|customer\s?service|inside\s?sales|call\s?center|account\s?executive|recruiter|hr\s?manager|nurse|medical|bookkeeper|accountant|data\s?entry|full[\s-]?stack|software\s?engineer|backend\s?dev(eloper)?|frontend\s?engineer|devops|qa\s?engineer|data\s?scientist|cybersecurity|machine\s?learning|product\s?manager|no\s?budget|unpaid|volunteer|for\s?free|doing\s?free\s?work)\b|\(free\)|\[free\]/i;
+      const BLOCK_REGEX = /\b(full[\s-]?time|part[\s-]?time|employment|w-?2|salary|salaried|per\s?month\s?salary|monthly\s?salary|permanent\s?(role|position|job)|remote[\s-]?(job|role|position|opening|career|work|full|part)|work\s?from\s?home|wfh|who\s?is\s?hiring|job\s?opening|apply\s?now|internship|intern\b|on[\s-]?site|hybrid\s?(role|position|job)|shift\s?(work|job)|service\s?desk|help\s?desk|it\s?support|tech\s?support|copywriter|content\s?writer|blog\s?writer|seo\s?writer|office\s?assistant|customer\s?support|customer\s?service|inside\s?sales|call\s?center|account\s?executive|recruiter|hr\s?manager|nurse|medical|bookkeeper|accountant|data\s?entry|full[\s-]?stack|software\s?engineer|backend\s?dev(eloper)?|frontend\s?engineer|devops|qa\s?engineer|data\s?scientist|cybersecurity|machine\s?learning|product\s?manager|no\s?budget|unpaid|volunteer|for\s?free|doing\s?free\s?work)\b|\(free\)|\[free\]/i;
+
+      const MIN_BUDGET_INR = 2000;
+      const FX_TO_INR = { INR: 1, USD: 84, GBP: 106, EUR: 91, AUD: 55, CAD: 61, SGD: 62, NZD: 50, AED: 23 };
+
+      function isBudgetBelowMin(minAmount, currencyCode) {
+        const num = Number(minAmount);
+        if (!Number.isFinite(num) || num <= 0) return false;
+        const code = String(currencyCode || 'USD').toUpperCase();
+        const rate = FX_TO_INR[code] || 84;
+        return (num * rate) < MIN_BUDGET_INR;
+      }
+
+      function isBudgetTextBelowMin(text) {
+        const s = String(text || '').replace(/,/g, '');
+        if (!s) return false;
+        // INR patterns: ₹600-₹1500, ₹1500, INR 1200, Rs 800
+        const inrMatch = s.match(/(?:₹|\bINR\b|\bRs\.?\b)\s*(\d+(?:\.\d+)?)/i);
+        if (inrMatch) {
+          const val = Number(inrMatch[1]);
+          if (Number.isFinite(val) && val > 0 && val < MIN_BUDGET_INR) return true;
+        }
+        // USD patterns: ($10-$30), $15, USD 20
+        const usdMatch = s.match(/(?:\$|\bUSD\b)\s*(\d+(?:\.\d+)?)/i);
+        if (usdMatch) {
+          const val = Number(usdMatch[1]);
+          if (Number.isFinite(val) && val > 0 && (val * FX_TO_INR.USD) < MIN_BUDGET_INR) return true;
+        }
+        // GBP patterns: £10
+        const gbpMatch = s.match(/(?:£|\bGBP\b)\s*(\d+(?:\.\d+)?)/i);
+        if (gbpMatch) {
+          const val = Number(gbpMatch[1]);
+          if (Number.isFinite(val) && val > 0 && (val * FX_TO_INR.GBP) < MIN_BUDGET_INR) return true;
+        }
+        // EUR patterns: €15
+        const eurMatch = s.match(/(?:€|\bEUR\b)\s*(\d+(?:\.\d+)?)/i);
+        if (eurMatch) {
+          const val = Number(eurMatch[1]);
+          if (Number.isFinite(val) && val > 0 && (val * FX_TO_INR.EUR) < MIN_BUDGET_INR) return true;
+        }
+        return false;
+      }
       const JOB_SEEKER_REGEX = /\[for\s?hire\]|\(for\s?hire\)|\bfor\s?hire\b|\bhire\s?me\b|\bmy\s?(portfolio|showreel|reel)\b|\b(finding|looking\s?for|searching\s?for|seeking|need(ing)?|want(ing)?)\s+(an?\s+)?((long[\s-]?term|short[\s-]?term|paid|freelance|remote|video\s?)?\s*(edit(ing|or)?|web(\s?design)?|design(ing)?|collaboration|collab)?\s*)*(jobs?|work|gigs?|clients?|projects?|opportunities?|roles?|positions?|paid\s?gigs?|collaborations?)\b|\b(available|open)\s+(for|to)\s+(hire|work|editing|design|projects?|clients?|commissions?|collabs?)\b|\boffering\s+(my\s+)?(video\s?editing|editing|web\s?design|design|services)\b|\b(get|offering)\s+\d+\s+(short\s+)?videos?\s+(for\s+)?free\b|\bi\s+(will|can)\s+(edit|design|build|redesign|fix)\b|\bi('?m|\s+am)\s+(an?\s+)?(student|former\s+youtuber|freelance|professional|experienced|skilled|davinci|premiere|capcut|gaming|cinematic|video\s?editor|editor|web\s?designer|website\s?designer|graphic\s?designer|designer|developer)\b|\b(editor|designer)\s+(here|available|looking\s?for\s?(work|clients?|jobs?))\b|\b(dm|message)\s+me\s+(for|if\s+you\s+(are|need|want))\b|\bdoing\s+(cheap|free|video)?\s*(edits?|work)\b|^\s*(title:\s*)?(professional\s+)?(freelance\s+)?(gaming\s+|cinematic\s+|short[\s-]?form\s+|long[\s-]?form\s+)?(video\s?edit(or|ing)|web(site)?\s?design(er|ing))\s*([|\-—•:]|$)/i;
       const HIRING_CLIENT_REGEX = /\[hiring\]|\(hiring\)|\bhiring\b|\b(looking\s?for|looking\s?to\s?hire|in\s?need\s?of|searching\s?for|seeking|need|want|wanted)\s+(an?\s+)?((good|great|skilled|experienced|reliable|affordable|long[\s-]?term|long[\s-]?form|short[\s-]?form|commentary|documentary|podcast|vlog|gaming|travel|food|youtube|tiktok|reels?|ig|instagram|video|web|website|shopify|wordpress|webflow|landing\s?page)\s+){0,3}(video\s?editor|editor|web\s?designer|website\s?designer|designer|freelancer|agency|studio)\b|\b(need|want|looking\s?for)\s+(someone|help)\s+(to\s+)?(edit|design|build|make|create|redesign)\b|\bneed\s+(my|our|a|an)\s+(?:\w+\s+){0,2}(video|videos|reel|reels|short|shorts|youtube|website|site|landing\s?page|shopify|store)\s+(edited|designed|built|redesigned|made)\b|\bpaid\s+(gig|project|edit|editing|work)\b/i;
 
@@ -746,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'Job boards removed. Only direct Video Editing & Website Design project clients.' }
+          { time: 'Ready', text: 'Min ₹2,000+ projects only • Zero editors / remote full-time jobs • All old leads kept safe.' }
         ]
       };
 
@@ -765,6 +806,7 @@
                 if (/remotive/i.test(String(c.source || ''))) return false;
                 if (BLOCK_REGEX.test(String(c.requirement || ''))) return false;
                 if (JOB_SEEKER_REGEX.test(String(c.requirement || ''))) return false;
+                if (isBudgetTextBelowMin(String(c.requirement || ''))) return false;
                 return true;
               });
               cleaned.forEach((c) => {
@@ -858,6 +900,7 @@
       function classifyStrictNiche(title, body, defaultNiche) {
         const combined = title + ' ' + body;
         if (BLOCK_REGEX.test(combined)) return null;
+        if (isBudgetTextBelowMin(title)) return null;
         if (VIDEO_REGEX.test(title) || VIDEO_REGEX.test(combined)) {
           if (WEB_REGEX.test(title) && !VIDEO_REGEX.test(title)) return 'Website Design';
           return 'Video Editing';
@@ -909,17 +952,10 @@
         const cleanTitle = String(title || '').replace(/\[hiring\]/i, '').trim().slice(0, 68);
         const testOffer = typeof useFirstClientTest === 'boolean' ? useFirstClientTest : state.firstClientTestMode;
         if (service === 'Video Editing') {
-          if (testOffer) {
-            return (
-              greeting + ' Saw your post ("' + cleanTitle + '"). ' +
-              'At MIRA Creative, we edit high-retention Reels, Shorts, and YouTube videos with crisp captions and 24-48h turnaround. ' +
-              'I can edit 1 quick test video for you with a watermark so you can check our quality first—want to send a clip?'
-            );
-          }
           return (
             greeting + ' Saw your post ("' + cleanTitle + '"). ' +
             'At MIRA Creative, we edit high-retention Reels, Shorts, and YouTube videos with crisp captions and 24-48h turnaround. ' +
-            'Happy to share 1 watermarked sample of our editing style—want me to send it over?'
+            'Happy to share relevant samples from our portfolio so you can check our editing style—want me to send them over?'
           );
         }
         return (
@@ -934,7 +970,7 @@
       function buildFollowUpText(client) {
         const greeting = getFriendlyGreeting(client.name, !!client.realNameSet);
         return (
-          greeting + ' Just following up on my earlier message from MIRA Creative—still happy to share 1 watermarked sample of our ' +
+          greeting + ' Just following up on my earlier message from MIRA Creative—still happy to share relevant portfolio samples of our ' +
           client.service.toLowerCase() + ' work whenever you are ready!'
         );
       }
@@ -1271,9 +1307,12 @@
           const service = classifyStrictNiche(title, '', null);
           if (/\b(ios|android|mobile\s?app|flutter|react\s?native)\b/i.test(title) && !/\b(video|reel|short|youtube|landing\s?page)\b/i.test(title)) return;
           if (!service) return;
-          const budgetMin = p.budget && p.budget.minimum ? p.budget.minimum : '';
-          const budgetMax = p.budget && p.budget.maximum ? p.budget.maximum : '';
+          const budgetMin = p.budget && p.budget.minimum ? Number(p.budget.minimum) : 0;
+          const budgetMax = p.budget && p.budget.maximum ? Number(p.budget.maximum) : 0;
+          const currCode = (p.currency && p.currency.code) ? p.currency.code : 'USD';
           const curr = (p.currency && p.currency.sign) ? p.currency.sign : '$';
+          if (budgetMin > 0 && isBudgetBelowMin(budgetMin, currCode)) return;
+          if (!budgetMin && budgetMax > 0 && isBudgetBelowMin(budgetMax, currCode)) return;
           const budgetStr = budgetMax ? (' (' + curr + budgetMin + '-' + curr + budgetMax + ')') : '';
           const seoUrl = p.seo_url ? ('https://www.freelancer.com/projects/' + p.seo_url) : 'https://www.freelancer.com/jobs/';
           const clientName = 'FL_Client_' + String(p.owner_id || p.id || '').slice(-5);
@@ -1314,7 +1353,9 @@
             const author = String(h.author || '').trim();
             if (!author || (!title && !body)) return;
             const full = title + ' ' + body;
+            if (/who\s+is\s+hiring|ask\s+hn.*hiring/i.test(title)) return;
             if (JOB_SEEKER_REGEX.test(title) || BODY_SELF_PROMO_REGEX.test(body) || BLOCK_REGEX.test(full)) return;
+            if (isBudgetTextBelowMin(title)) return;
             if (!HIRING_CLIENT_REGEX.test(full)) return;
             const service = classifyStrictNiche(title, body, null);
             if (!service) return;
@@ -1432,7 +1473,8 @@
 
         // NEVER delete existing live, pitched, connected, or manual clients — only replace the 2 initial dummy samples once real leads arrive
         if (fetched.length > 0) {
-          state.clients = state.clients.filter((c) => c.stage !== 'Ready to Pitch' || (c.id && c.id.startsWith('manual-')) || (c.isLive && !String(c.id || '').startsWith('rm-') && !/remotive/i.test(String(c.source || '')) && !BLOCK_REGEX.test(String(c.requirement || ''))));
+          // Keep EVERY existing lead (DM sent or not sent, live or manual) — only remove the 2 initial dummy starter-* cards once real leads exist
+          state.clients = state.clients.filter((c) => !String(c.id || '').startsWith('starter-'));
         }
 
         const existingIds = new Set(state.clients.map((c) => c.id));
