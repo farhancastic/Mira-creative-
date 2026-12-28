@@ -392,7 +392,7 @@
 
             <div class="p-3 rounded-xl bg-[#090D16] border border-white/8 flex items-center justify-between">
               <div>
-                <div class="text-xs font-semibold text-white">r/forhire &amp; r/freelance_forhire</div>
+                <div class="text-xs font-semibold text-white">r/forhire (Hiring Only)</div>
                 <div class="text-[10px] text-slate-400">Strict [Hiring] filter for Editing &amp; Website projects</div>
               </div>
               <button id="toggleSrcForHire" type="button" class="px-3 py-1 rounded-full text-[10px] font-bold bg-[#19E69B]/15 border border-[#19E69B]/55 text-[#19E69B]">
@@ -787,7 +787,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'v11 Live: 6s timeouts (no stuck scan) • Live timestamps • Min ₹2,000+ & Payment Verified Freelancer clients only.' }
+          { time: 'Ready', text: 'v12 Live: Per-source diagnostics • corsproxy Reddit fallback • No stuck scan • Live timestamps • Payment Verified FL only.' }
         ]
       };
 
@@ -1220,21 +1220,20 @@
       }
 
       async function fetchRedditJson(url) {
-        try {
-          const res = await fetchWithTimeout(url, {}, 5500);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.data && Array.isArray(data.data.children)) return data.data.children;
-          }
-        } catch (e) {}
-        try {
-          const proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
-          const res = await fetchWithTimeout(proxy, {}, 5500);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.data && Array.isArray(data.data.children)) return data.data.children;
-          }
-        } catch (e) {}
+        const attempts = [
+          url,
+          'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+          'https://corsproxy.io/?url=' + encodeURIComponent(url)
+        ];
+        for (let i = 0; i < attempts.length; i++) {
+          try {
+            const res = await fetchWithTimeout(attempts[i], {}, 5000);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.data && Array.isArray(data.data.children)) return data.data.children;
+            }
+          } catch (e) {}
+        }
         return null;
       }
 
@@ -1476,32 +1475,36 @@
         if (radarIcon) radarIcon.classList.add('spin-anim');
         noticeBox.classList.add('hidden');
 
-        const tasks = [];
+        const taskMeta = [];
+        const addTask = (group, promise) => taskMeta.push({ group, promise });
         if (state.srcVideo) {
-          tasks.push(fetchRedditCommunity('HireAnEditor', 'Video Editing'));
-          tasks.push(fetchRedditCommunity('VideoEditingRequests', 'Video Editing'));
-          tasks.push(fetchRedditCommunity('CreatorServices', 'Video Editing'));
+          addTask('Reddit', fetchRedditCommunity('HireAnEditor', 'Video Editing'));
+          addTask('Reddit', fetchRedditCommunity('VideoEditingRequests', 'Video Editing'));
+          addTask('Reddit', fetchRedditCommunity('CreatorServices', 'Video Editing'));
         }
         if (state.srcDesign) {
-          tasks.push(fetchRedditCommunity('DesignJobs', null));
+          addTask('Reddit', fetchRedditCommunity('DesignJobs', null));
         }
         if (state.srcForHire) {
-          tasks.push(fetchRedditCommunity('forhire', null));
+          addTask('Reddit', fetchRedditCommunity('forhire', null));
         }
-        // Multi-platform live sources (Freelancer.com + Hacker News Startups + Web/Remotive)
-        tasks.push(fetchFreelancerProjects('video editing reels youtube', 'Video Editing'));
-        tasks.push(fetchFreelancerProjects('website design shopify landing page', 'Website Design'));
-        tasks.push(fetchHackerNewsClients());
+        // Multi-platform live sources (Freelancer.com + Hacker News Startups)
+        addTask('FL', fetchFreelancerProjects('video editing reels youtube', 'Video Editing'));
+        addTask('FL', fetchFreelancerProjects('website design shopify landing page', 'Website Design'));
+        addTask('HN', fetchHackerNewsClients());
         // Remotive full-time/part-time job board removed so only direct Editing & Web Design project clients appear
 
         let settled = [];
         try {
-          const allTask = Promise.allSettled(tasks.map((p) => Promise.race([
-            p,
+          const allTask = Promise.allSettled(taskMeta.map((t) => Promise.race([
+            t.promise,
             new Promise((resolve) => setTimeout(() => resolve({ error: true, items: [] }), 11000))
           ])));
           const rawSettled = await allTask;
-          settled = rawSettled.map((x) => (x && x.status === 'fulfilled' && x.value ? x.value : { error: true, items: [] }));
+          settled = rawSettled.map((x, idx) => ({
+            group: taskMeta[idx].group,
+            res: (x && x.status === 'fulfilled' && x.value ? x.value : { error: true, items: [] })
+          }));
         } catch (e) {
           settled = [];
         } finally {
@@ -1511,11 +1514,25 @@
         }
         const fetched = [];
         let anySuccess = false;
+        const stats = { Reddit: { ok: 0, fail: 0, found: 0 }, FL: { ok: 0, fail: 0, found: 0 }, HN: { ok: 0, fail: 0, found: 0 } };
 
-        settled.forEach((r) => {
-          if (!r.error) anySuccess = true;
-          if (r.items && r.items.length) fetched.push(...r.items);
+        settled.forEach(({ group, res: r }) => {
+          const st = stats[group] || (stats[group] = { ok: 0, fail: 0, found: 0 });
+          if (!r.error) {
+            anySuccess = true;
+            st.ok += 1;
+          } else {
+            st.fail += 1;
+          }
+          if (r.items && r.items.length) {
+            st.found += r.items.length;
+            fetched.push(...r.items);
+          }
         });
+        const diagSummary =
+          'Reddit: ' + (stats.Reddit.ok > 0 ? stats.Reddit.found : 'blocked') +
+          ' • FL: ' + (stats.FL.ok > 0 ? stats.FL.found : 'blocked') +
+          ' • HN: ' + (stats.HN.ok > 0 ? stats.HN.found : 'blocked');
 
         // NEVER delete existing live, pitched, connected, or manual clients — only replace the 2 initial dummy samples once real leads arrive
         if (fetched.length > 0) {
@@ -1554,8 +1571,8 @@
           renderAll(firstNewId);
           syncLeadsToDrive(newlyAdded).then((syncedCount) => {
             const msg = syncedCount > 0
-              ? 'Added ' + addedCount + ' new hiring clients & synced ' + syncedCount + ' to Google Drive. Next auto-scan in 5m.'
-              : 'Added ' + addedCount + ' new hiring clients (old clients kept safe). Next auto-scan in 5m.';
+              ? 'Added ' + addedCount + ' new (' + diagSummary + ') & synced ' + syncedCount + ' to Drive. Next: 5m.'
+              : 'Added ' + addedCount + ' new (' + diagSummary + '). Old leads safe. Next: 5m.';
             state.logs.unshift({ time: 'Just now', text: msg });
             renderLogs();
             showToast(syncedCount > 0 ? '+' + addedCount + ' clients • Drive synced!' : '+' + addedCount + ' new clients added!');
@@ -1565,7 +1582,7 @@
           syncLeadsToDrive(unsyncedLive).then((syncedCount) => {
             const msg = syncedCount > 0
               ? 'Scan complete — synced ' + syncedCount + ' existing leads to Google Drive. Next auto-scan in 5m.'
-              : 'Scan complete — all current hiring clients are already saved. Next auto-scan in 5m.';
+              : 'No new leads (' + diagSummary + ') — all matching clients already saved. Next: 5m.';
             state.logs.unshift({ time: 'Just now', text: msg });
             renderLogs();
             showToast(syncedCount > 0 ? 'Synced ' + syncedCount + ' leads to Drive!' : 'Up to date • Next auto-scan in 5m');
