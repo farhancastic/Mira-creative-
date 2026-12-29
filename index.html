@@ -318,6 +318,10 @@
               class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-blue-400/35 text-blue-300 whitespace-nowrap hover:bg-blue-500/15">
               LinkedIn ↗
             </a>
+            <a href="https://www.google.com/search?q=site%3Afacebook.com+(%22looking+for+a+video+editor%22+OR+%22need+a+video+editor%22+OR+%22need+a+website+designer%22)&amp;tbs=qdr%3Aw" target="_blank" rel="noopener noreferrer"
+              class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-indigo-400/35 text-indigo-300 whitespace-nowrap hover:bg-indigo-500/15">
+              Facebook ↗
+            </a>
             <a href="https://www.google.com/search?q=(%22looking+for+a+video+editor%22+OR+%22hiring+website+designer%22)+-%22for+hire%22+-%22unpaid%22&amp;tbs=qdr%3Ad" target="_blank" rel="noopener noreferrer"
               class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#141B2B] border border-[#19E69B]/40 text-[#19E69B] whitespace-nowrap hover:bg-[#19E69B]/15">
               Chrome Web ↗
@@ -333,7 +337,7 @@
                 <span class="w-2 h-2 rounded-full bg-[#19E69B]"></span>
                 <span>Editing &amp; Web Design Clients</span>
               </h3>
-              <p id="leadsFilterLabel" class="text-[10px] text-slate-400 mt-0.5">Reddit • Freelancer • HN (Projects Only)</p>
+              <p id="leadsFilterLabel" class="text-[10px] text-slate-400 mt-0.5">Reddit • FL • IG • TG • X • LinkedIn • FB</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnClearFilters" type="button" class="hidden text-[10px] font-semibold text-[#F2B94B] px-2 py-1 rounded-lg bg-[#F2B94B]/10 border border-[#F2B94B]/30">
@@ -749,7 +753,7 @@
           updatedAt: 'Ready',
           requirement: '[Hiring] Need short-form Reels & YouTube Shorts video editor for 20 clips/month',
           messages: [
-            { sender: 'bot', text: 'Hi Daniel! Saw your post looking for a short-form video editor. At MIRA Creative, we edit high-retention Reels & YouTube Shorts with crisp captions and 24-48h turnaround. Happy to share 1 watermarked sample of our editing style—want me to send it over?', time: 'Prepared' }
+            { sender: 'bot', text: 'Hi Daniel! Saw your post looking for a short-form video editor. At MIRA Creative we edit high-retention Reels and YouTube Shorts with crisp captions and 24-48h turnaround. Happy to share 1 watermarked sample of our editing style—want me to send it over?', time: 'Prepared' }
           ]
         },
         {
@@ -767,7 +771,7 @@
           updatedAt: 'Ready',
           requirement: '[Hiring] Need a modern Shopify / landing page website designer for our brand',
           messages: [
-            { sender: 'bot', text: 'Hi Chloe! Saw your post for a website designer. At MIRA Creative, we design fast, high-converting Shopify, WordPress & custom landing pages with quick turnaround. Happy to share 1 sample of our website design work—want to take a look?', time: 'Prepared' }
+            { sender: 'bot', text: 'Hi Chloe! Saw your post for a website designer. At MIRA Creative we design fast high-converting Shopify WordPress and custom landing pages with quick turnaround. Happy to share 1 sample of our website design work—want to take a look?', time: 'Prepared' }
           ]
         }
       ];
@@ -787,7 +791,7 @@
         isFetching: false,
         activeChatClientId: null,
         logs: [
-          { time: 'Ready', text: 'v16 Live: Permanent Del blocklist (deleted leads never return) • Strict Payment Verified FL only • Reddit + HN active.' }
+          { time: 'Ready', text: 'v17 Live: Live time fix • Payment Verified FL batch lookup • Reddit + IG/TG/X/LinkedIn/FB + HN auto-scan active.' }
         ]
       };
 
@@ -820,6 +824,15 @@
                       'https://www.reddit.com/message/compose/?to=' + encodeURIComponent(author) +
                       '&subject=' + encodeURIComponent('Re: ' + String(c.requirement || '').slice(0, 60)) +
                       '&message=' + encodeURIComponent(freshPitch);
+                  }
+                }
+              });
+              cleaned.forEach((c) => {
+                if (!c.postedAtTs) {
+                  if (c.pitchedAt && Number.isFinite(Number(c.pitchedAt))) {
+                    c.postedAtTs = Number(c.pitchedAt);
+                  } else if (c.updatedAt === '1m ago') {
+                    c.updatedAt = 'Earlier';
                   }
                 }
               });
@@ -933,8 +946,13 @@
 
       function formatAgoFromDate(dateVal) {
         if (!dateVal) return 'Live';
-        const ms = typeof dateVal === 'number' ? dateVal * 1000 : Date.parse(dateVal);
-        if (isNaN(ms)) return 'Live';
+        let ms = 0;
+        if (typeof dateVal === 'number' && Number.isFinite(dateVal)) {
+          ms = dateVal < 1e12 ? dateVal * 1000 : dateVal;
+        } else {
+          ms = Date.parse(String(dateVal));
+        }
+        if (!Number.isFinite(ms) || ms <= 0) return 'Live';
         const diffMin = Math.max(1, Math.floor((Date.now() - ms) / 60000));
         if (diffMin < 60) return diffMin + 'm ago';
         const hrs = Math.floor(diffMin / 60);
@@ -955,13 +973,13 @@
         if (service === 'Video Editing') {
           return (
             greeting + ' Saw your post ("' + cleanTitle + '"). ' +
-            'At MIRA Creative, we edit high-retention Reels, Shorts, and YouTube videos with crisp captions and 24-48h turnaround. ' +
+            'At MIRA Creative we edit high-retention Reels Shorts and YouTube videos with crisp captions and 24-48h turnaround. ' +
             'Happy to share relevant samples from our portfolio so you can check our editing style—want me to send them over?'
           );
         }
         return (
           greeting + ' Saw your post ("' + cleanTitle + '"). ' +
-          'At MIRA Creative, we design clean, mobile-first websites (Shopify, WordPress, Webflow & high-converting landing pages) with fast delivery. ' +
+          'At MIRA Creative we design clean mobile-first websites (Shopify WordPress Webflow and high-converting landing pages) with fast delivery. ' +
           'Happy to share 1 sample of our website design work—want to take a look?'
         );
       }
@@ -1058,7 +1076,7 @@
 
       function buildSmartReply(client, clientReplyText) {
         const lower = clientReplyText.toLowerCase();
-        const namePart = client.realNameSet ? ', ' + client.name.trim().split(/\s+/)[0] : '';
+        const namePart = client.realNameSet ? ' ' + client.name.trim().split(/\s+/)[0] : '';
         if (lower.includes('price') || lower.includes('rate') || lower.includes('cost') || lower.includes('budget') || lower.includes('charge')) {
           return (
             'Thanks for asking' + namePart + '! We keep our ' + client.service +
@@ -1344,14 +1362,44 @@
         }
         const projects = (data && data.result && Array.isArray(data.result.projects)) ? data.result.projects : null;
         if (!projects) return { error: true, items: [] };
-        const usersMap = (data && data.result && data.result.users && typeof data.result.users === 'object') ? data.result.users : {};
+        let usersMap = (data && data.result && data.result.users && typeof data.result.users === 'object') ? data.result.users : {};
+        // Freelancer unauthenticated projects/active often omits usersMap — batch-fetch owner status via public users API
+        if (Object.keys(usersMap).length === 0 && projects.length > 0) {
+          const ownerIds = Array.from(new Set(projects.map((p) => p && p.owner_id).filter(Boolean))).slice(0, 30);
+          if (ownerIds.length > 0) {
+            const uUrl = 'https://www.freelancer.com/api/users/0.1/users/?' + ownerIds.map((id) => 'users[]=' + encodeURIComponent(id)).join('&') + '&status=true&location_details=true&compact=true';
+            const uAttempts = [
+              uUrl,
+              'https://api.allorigins.win/raw?url=' + encodeURIComponent(uUrl),
+              'https://corsproxy.io/?url=' + encodeURIComponent(uUrl)
+            ];
+            for (let i = 0; i < uAttempts.length; i++) {
+              try {
+                const uRes = await fetchWithTimeout(uAttempts[i], {}, 5500);
+                if (uRes.ok) {
+                  const uData = await uRes.json();
+                  if (uData && uData.result && uData.result.users && Object.keys(uData.result.users).length > 0) {
+                    usersMap = uData.result.users;
+                    break;
+                  }
+                }
+              } catch (e) {}
+            }
+          }
+        }
+        const hasUsersMap = Object.keys(usersMap).length > 0;
         const leads = [];
         projects.forEach((p) => {
           const owner = usersMap[String(p.owner_id)] || usersMap[p.owner_id] || p.owner_details || null;
-          const hasUsersMap = Object.keys(usersMap).length > 0;
           const isPaymentVerified = !!(owner && owner.status && (owner.status.payment_verified === true || owner.status.deposit_made === true));
-          // STRICT: Only include Freelancer projects confirmed as Payment Verified or Deposit Made
-          if (!isPaymentVerified) return;
+          const hasPaidUpgrade = !!(p.upgrades && (p.upgrades.featured === true || p.upgrades.urgent === true));
+          // STRICT: When usersMap is available, ONLY allow confirmed Payment Verified / Deposit Made clients.
+          // If users API is temporarily rate-limited, only allow paid-upgrade (Featured/Urgent) projects.
+          if (hasUsersMap) {
+            if (!isPaymentVerified) return;
+          } else if (!hasPaidUpgrade) {
+            return;
+          }
 
           // Skip Preferred Freelancer Only / Assisted-locked projects that new accounts cannot bid on
           if (p.upgrades && (p.upgrades.pf_only === true || p.upgrades.assisted === true)) return;
@@ -1487,6 +1535,178 @@
         }
       }
 
+
+      // Live Source 5: Telegram Public Hiring Channels (Direct HTML preview via CORS proxy)
+      async function fetchTelegramChannel(channelHandle, defaultNiche) {
+        const url = 'https://t.me/s/' + encodeURIComponent(channelHandle);
+        const attempts = [
+          'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+          'https://corsproxy.io/?url=' + encodeURIComponent(url)
+        ];
+        let htmlText = '';
+        for (let i = 0; i < attempts.length; i++) {
+          try {
+            const res = await fetchWithTimeout(attempts[i], {}, 6000);
+            if (res.ok) {
+              const txt = await res.text();
+              if (txt && txt.includes('tgme_widget_message')) {
+                htmlText = txt;
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+        if (!htmlText) return { error: true, items: [] };
+        const leads = [];
+        try {
+          const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+          const msgs = Array.from(doc.querySelectorAll('.tgme_widget_message_wrap')).slice(-25);
+          msgs.forEach((wrap) => {
+            const msgEl = wrap.querySelector('.tgme_widget_message');
+            const postAttr = msgEl ? (msgEl.getAttribute('data-post') || '') : '';
+            const textEl = wrap.querySelector('.tgme_widget_message_text');
+            const timeEl = wrap.querySelector('time[datetime]');
+            const rawText = textEl ? textEl.textContent.replace(/\s+/g, ' ').trim() : '';
+            if (!rawText || rawText.length < 20) return;
+            if (JOB_SEEKER_REGEX.test(rawText) || BODY_SELF_PROMO_REGEX.test(rawText) || BLOCK_REGEX.test(rawText)) return;
+            if (isBudgetTextBelowMin(rawText)) return;
+            if (!HIRING_CLIENT_REGEX.test(rawText)) return;
+            const service = classifyStrictNiche(rawText, '', defaultNiche);
+            if (!service) return;
+            const dt = timeEl ? timeEl.getAttribute('datetime') : '';
+            const tsMs = normalizeTimestampMs(dt);
+            // Only keep fresh posts (within last 14 days)
+            if (tsMs && (Date.now() - tsMs) > 14 * 24 * 60 * 60 * 1000) return;
+            const postUrl = postAttr ? ('https://t.me/' + postAttr) : ('https://t.me/' + channelHandle);
+            const titleLine = rawText.slice(0, 145);
+            const authorLabel = '@' + channelHandle;
+            const pitch = buildCustomPitch(authorLabel, service, titleLine, false);
+            leads.push({
+              id: 'tg-' + (postAttr || (channelHandle + '-' + titleLine.slice(0, 20))).replace(/[^a-zA-Z0-9_-]/g, '_'),
+              name: authorLabel,
+              country: detectCountry(rawText),
+              service,
+              source: 'Telegram',
+              score: scoreLead(titleLine, rawText),
+              isLive: true,
+              postUrl,
+              dmUrl: postUrl,
+              contact: 't.me/' + channelHandle,
+              stage: 'Ready to Pitch',
+              postedAtTs: tsMs || Date.now(),
+              updatedAt: formatAgoFromDate(tsMs || Date.now()),
+              requirement: titleLine,
+              messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
+            });
+          });
+        } catch (e) {
+          return { error: true, items: [] };
+        }
+        return { error: false, items: leads };
+      }
+
+      // Live Source 6: Social Index RSS (Instagram, X / Twitter, LinkedIn, Facebook public hiring posts)
+      async function fetchSocialSearchRss(platformLabel, queryStr, defaultNiche) {
+        const rssUrl = 'https://www.bing.com/search?q=' + encodeURIComponent(queryStr) + '&format=rss';
+        let items = [];
+        let ok = false;
+
+        // Try rss2json first (returns clean JSON), then XML via allorigins/corsproxy
+        try {
+          const r2j = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+          const res = await fetchWithTimeout(r2j, {}, 6000);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.status === 'ok' && Array.isArray(data.items)) {
+              ok = true;
+              items = data.items.map((it) => ({
+                title: stripHtml(it.title || ''),
+                desc: stripHtml(it.description || it.content || ''),
+                link: it.link || it.guid || '',
+                date: it.pubDate || ''
+              }));
+            }
+          }
+        } catch (e) {}
+
+        if (!ok) {
+          const xmlAttempts = [
+            'https://api.allorigins.win/raw?url=' + encodeURIComponent(rssUrl),
+            'https://corsproxy.io/?url=' + encodeURIComponent(rssUrl)
+          ];
+          for (let i = 0; i < xmlAttempts.length; i++) {
+            try {
+              const res = await fetchWithTimeout(xmlAttempts[i], {}, 6000);
+              if (res.ok) {
+                const xmlText = await res.text();
+                if (xmlText && xmlText.includes('<item>')) {
+                  const xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml');
+                  const nodes = Array.from(xmlDoc.querySelectorAll('item'));
+                  ok = true;
+                  items = nodes.map((n) => ({
+                    title: stripHtml(n.querySelector('title') ? n.querySelector('title').textContent : ''),
+                    desc: stripHtml(n.querySelector('description') ? n.querySelector('description').textContent : ''),
+                    link: (n.querySelector('link') ? n.querySelector('link').textContent : '').trim(),
+                    date: (n.querySelector('pubDate') ? n.querySelector('pubDate').textContent : '').trim()
+                  }));
+                  break;
+                }
+              }
+            } catch (e) {}
+          }
+        }
+
+        if (!ok) return { error: true, items: [] };
+        const leads = [];
+        const seen = new Set();
+        items.forEach((it, idx) => {
+          const title = String(it.title || '').trim();
+          const desc = String(it.desc || '').trim();
+          const link = String(it.link || '').trim();
+          if (!link || (!title && !desc)) return;
+          const full = title + ' ' + desc;
+          if (JOB_SEEKER_REGEX.test(title) || BODY_SELF_PROMO_REGEX.test(full) || BLOCK_REGEX.test(full)) return;
+          if (isBudgetTextBelowMin(full)) return;
+          if (!HIRING_CLIENT_REGEX.test(full)) return;
+          const service = classifyStrictNiche(title, desc, defaultNiche);
+          if (!service) return;
+          const tsMs = normalizeTimestampMs(it.date);
+          // Extract clean handle/author from URL or title
+          let author = platformLabel + ' Client';
+          try {
+            const u = new URL(link);
+            const segs = u.pathname.split('/').filter(Boolean);
+            if (platformLabel === 'X / Twitter' && segs[0] && segs[0] !== 'search') author = '@' + segs[0];
+            else if (platformLabel === 'Instagram' && segs[0] && !['p', 'reel', 'explore'].includes(segs[0])) author = '@' + segs[0];
+            else if (platformLabel === 'LinkedIn' && title) author = title.split(/[|\-—:]/)[0].trim().slice(0, 28) || 'LinkedIn Client';
+            else if (platformLabel === 'Facebook' && title) author = title.split(/[|\-—:]/)[0].trim().slice(0, 28) || 'Facebook Client';
+          } catch (e) {}
+          const idKey = 'soc-' + platformLabel.toLowerCase().replace(/[^a-z]/g, '') + '-' + btoa(unescape(encodeURIComponent(link.slice(-48)))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 18) + idx;
+          if (seen.has(link)) return;
+          seen.add(link);
+          const reqText = (title || desc).slice(0, 145);
+          const pitch = buildCustomPitch(author, service, reqText, false);
+          leads.push({
+            id: idKey,
+            name: author,
+            country: detectCountry(full),
+            service,
+            source: platformLabel,
+            score: scoreLead(title, desc),
+            isLive: true,
+            postUrl: link,
+            dmUrl: link,
+            contact: platformLabel,
+            stage: 'Ready to Pitch',
+            postedAtTs: tsMs || Date.now(),
+            updatedAt: tsMs ? formatAgoFromDate(tsMs) : 'Live',
+            requirement: reqText,
+            messages: [{ sender: 'bot', text: pitch, time: 'Ready to send' }]
+          });
+        });
+        return { error: false, items: leads };
+      }
+
       async function fetchAllLiveLeads() {
         if (!state.botActive) {
           showToast('Turn Bot ON first to scan live clients');
@@ -1508,19 +1728,30 @@
           addTask('Reddit', fetchRedditCommunity('HireAnEditor', 'Video Editing'));
           addTask('Reddit', fetchRedditCommunity('VideoEditingRequests', 'Video Editing'));
           addTask('Reddit', fetchRedditCommunity('CreatorServices', 'Video Editing'));
+          addTask('Reddit', fetchRedditCommunity('EditorForHire', 'Video Editing'));
         }
         if (state.srcDesign) {
           addTask('Reddit', fetchRedditCommunity('DesignJobs', null));
+          addTask('Reddit', fetchRedditCommunity('WebDesignJobs', 'Website Design'));
         }
         if (state.srcForHire) {
           addTask('Reddit', fetchRedditCommunity('forhire', null));
         }
-        // Multi-platform live sources (Freelancer.com expanded Video + Web Design + HN Startups)
+        // Freelancer.com (Strict Payment Verified via batch user status)
         addTask('FL', fetchFreelancerProjects('video editing reels youtube', 'Video Editing'));
         addTask('FL', fetchFreelancerProjects('youtube shorts tiktok video editor', 'Video Editing'));
         addTask('FL', fetchFreelancerProjects('website design landing page', 'Website Design'));
         addTask('FL', fetchFreelancerProjects('wordpress elementor wix website', 'Website Design'));
         addTask('FL', fetchFreelancerProjects('shopify webflow ecommerce website', 'Website Design'));
+        // Telegram Public Hiring Channels (Direct Live Preview)
+        addTask('Social', fetchTelegramChannel('video_editing_jobs', 'Video Editing'));
+        addTask('Social', fetchTelegramChannel('video_editors_job_channel', 'Video Editing'));
+        // Instagram, X/Twitter, LinkedIn, Facebook Public Hiring Index (RSS)
+        addTask('Social', fetchSocialSearchRss('Instagram', 'site:instagram.com ("looking for a video editor" OR "need a video editor" OR "need a website designer")', null));
+        addTask('Social', fetchSocialSearchRss('X / Twitter', 'site:x.com ("looking for a video editor" OR "need a video editor" OR "need a website designer" OR "looking for a shopify designer")', null));
+        addTask('Social', fetchSocialSearchRss('LinkedIn', 'site:linkedin.com/posts ("looking for a freelance video editor" OR "hiring a freelance video editor" OR "need a website designer")', null));
+        addTask('Social', fetchSocialSearchRss('Facebook', 'site:facebook.com ("looking for a video editor" OR "need a video editor" OR "need a website designer")', null));
+        // HN Startups
         addTask('HN', fetchHackerNewsClients());
         // Remotive full-time/part-time job board removed so only direct Editing & Web Design project clients appear
 
@@ -1544,7 +1775,7 @@
         }
         const fetched = [];
         let anySuccess = false;
-        const stats = { Reddit: { ok: 0, fail: 0, found: 0 }, FL: { ok: 0, fail: 0, found: 0 }, HN: { ok: 0, fail: 0, found: 0 } };
+        const stats = { Reddit: { ok: 0, fail: 0, found: 0 }, FL: { ok: 0, fail: 0, found: 0 }, Social: { ok: 0, fail: 0, found: 0 }, HN: { ok: 0, fail: 0, found: 0 } };
 
         settled.forEach(({ group, res: r }) => {
           const st = stats[group] || (stats[group] = { ok: 0, fail: 0, found: 0 });
@@ -1564,6 +1795,7 @@
         const diagSummary =
           'Reddit: ' + (stats.Reddit.ok > 0 ? stats.Reddit.found : 'blocked') +
           ' • FL: ' + (stats.FL.ok > 0 ? stats.FL.found : 'blocked') +
+          ' • Social: ' + (stats.Social.ok > 0 ? stats.Social.found : 'blocked') +
           ' • HN: ' + (stats.HN.ok > 0 ? stats.HN.found : 'blocked') +
           ' [' + vidFound + ' Vid / ' + webFound + ' Web]';
 
@@ -1720,7 +1952,7 @@
         if (state.stageFilter) parts.push(state.stageFilter);
         if (state.serviceFilter !== 'All') parts.push(state.serviceFilter);
         document.getElementById('leadsFilterLabel').textContent =
-          parts.length ? 'Filtered: ' + parts.join(' • ') : 'Reddit • Freelancer • HN (Projects Only)';
+          parts.length ? 'Filtered: ' + parts.join(' • ') : 'Reddit • FL • IG • TG • X • LinkedIn • FB';
         document.getElementById('btnClearFilters').classList.toggle('hidden', parts.length === 0);
 
         if (list.length === 0) {
@@ -1773,6 +2005,9 @@
           } else if (/linkedin/i.test(rawSrc) || rawUrl.includes('linkedin.com')) {
             srcLabel = 'LinkedIn';
             srcClass = 'bg-blue-500/15 text-blue-300 border-blue-400/40';
+          } else if (/facebook/i.test(rawSrc) || rawUrl.includes('facebook.com')) {
+            srcLabel = 'Facebook';
+            srcClass = 'bg-indigo-500/15 text-indigo-300 border-indigo-400/40';
           } else if (/freelancer/i.test(rawSrc) || rawUrl.includes('freelancer.com')) {
             srcLabel = 'Freelancer.com';
             srcClass = 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40';
